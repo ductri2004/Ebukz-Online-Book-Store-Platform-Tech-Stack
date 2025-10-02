@@ -1,5 +1,4 @@
 import { createApp } from 'vue'
-import './style.css'
 // Import Element Plus
 import ElementPlus from 'element-plus'
 import 'element-plus/dist/index.css'
