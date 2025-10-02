@@ -8,11 +8,11 @@
   </div> -->
   <button class="back-to-top" id="backToTop" aria-label="Back to Top">
     <span class="progress-circle">
-                <svg viewBox="0 0 100 100">
-                    <circle class="bg" cx="50" cy="50" r="40"></circle>
-                    <circle class="progress" cx="50" cy="50" r="40"></circle>
-                </svg>
-                <span class="progress-percentage" id="progressPercentage">0%</span>
+      <svg viewBox="0 0 100 100">
+        <circle class="bg" cx="50" cy="50" r="40"></circle>
+        <circle class="progress" cx="50" cy="50" r="40"></circle>
+      </svg>
+      <span class="progress-percentage" id="progressPercentage">0%</span>
     </span>
   </button>
   <!--==============================
@@ -135,7 +135,8 @@
           <div class="col-auto">
             <div class="header-right">
               <div class="dropdown">
-                <a class="dropdown-toggle" href="#" role="button" id="dropdownMenuLink" data-bs-toggle="dropdown" aria-expanded="false"><span class="globe-icon"><i class="fal fa-globe"></i></span>English</a>
+                <a class="dropdown-toggle" href="#" role="button" id="dropdownMenuLink" data-bs-toggle="dropdown"
+                  aria-expanded="false"><span class="globe-icon"><i class="fal fa-globe"></i></span>English</a>
                 <ul class="dropdown-menu" aria-labelledby="dropdownMenuLink">
                   <li><a class="dropdown-item" href="#">Arabic</a></li>
                   <li><a class="dropdown-item" href="#">German</a></li>
@@ -176,7 +177,8 @@
                 </button>
                 <div class="d-flex align-items-center">
                   <div class="dropdown">
-                    <div class="dropdown-toggle" id="dropdownMenuButton1" data-bs-toggle="dropdown" role="button" aria-expanded="false">
+                    <div class="dropdown-toggle" id="dropdownMenuButton1" data-bs-toggle="dropdown" role="button"
+                      aria-expanded="false">
                       Categories
                     </div>
                     <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton1">
@@ -216,14 +218,20 @@
                     <button class="category-toggler"><i class="fa-solid fa-bars-sort"></i>Categories</button>
                     <div class="vs-box-nav">
                       <ul>
-                        <li><a href="shop.html"><img src="@/assets/img/icons/categori-i-1.svg" alt="icon">Romance</a></li>
-                        <li><a href="shop.html"><img src="@/assets/img/icons/categori-i-2.svg" alt="icon">Thriller</a></li>
-                        <li><a href="shop.html"><img src="@/assets/img/icons/categori-i-3.svg" alt="icon">Fantasy</a></li>
-                        <li><a href="shop.html"><img src="@/assets/img/icons/categori-i-4.svg" alt="icon">Since Fiction</a></li>
+                        <li><a href="shop.html"><img src="@/assets/img/icons/categori-i-1.svg" alt="icon">Romance</a>
+                        </li>
+                        <li><a href="shop.html"><img src="@/assets/img/icons/categori-i-2.svg" alt="icon">Thriller</a>
+                        </li>
+                        <li><a href="shop.html"><img src="@/assets/img/icons/categori-i-3.svg" alt="icon">Fantasy</a>
+                        </li>
+                        <li><a href="shop.html"><img src="@/assets/img/icons/categori-i-4.svg" alt="icon">Since
+                            Fiction</a></li>
                         <li><a href="shop.html"><img src="@/assets/img/icons/categori-i-5.svg" alt="icon">Since</a></li>
-                        <li><a href="shop.html"><img src="@/assets/img/icons/categori-i-6.svg" alt="icon">Adventure</a></li>
+                        <li><a href="shop.html"><img src="@/assets/img/icons/categori-i-6.svg" alt="icon">Adventure</a>
+                        </li>
                         <li><a href="shop.html"><img src="@/assets/img/icons/categori-i-7.svg" alt="icon">Kids</a></li>
-                        <li><a href="shop.html"><img src="@/assets/img/icons/categori-i-8.svg" alt="icon">cartoon & Story</a></li>
+                        <li><a href="shop.html"><img src="@/assets/img/icons/categori-i-8.svg" alt="icon">cartoon &
+                            Story</a></li>
                       </ul>
                     </div>
                   </div>
@@ -319,13 +327,15 @@
               </div>
               <div class="col-auto d-xl-block d-none">
                 <div class="header-cart">
-                  <a href="cart.html" class="vs-icon has-badge"><i class="fa-solid fa-basket-shopping"></i><span class="badge">0</span></a>
+                  <a href="cart.html" class="vs-icon has-badge"><i class="fa-solid fa-basket-shopping"></i><span
+                      class="badge">0</span></a>
                   <div class="woocommerce widget_shopping_cart">
                     <div class="widget_shopping_cart_content">
                       <ul class="cart_list">
                         <li class="mini_cart_item">
                           <a href="#" class="remove"><i class="far fa-times"></i></a>
-                          <a href="shop-details.html" class="img"><img src="@/assets/img/cart/cat-img-1.jpg" alt="Cart Image"></a>
+                          <a href="shop-details.html" class="img"><img src="@/assets/img/cart/cat-img-1.jpg"
+                              alt="Cart Image"></a>
                           <a href="shop-details.html" class="product-title">Smart Watch</a>
                           <span class="amount">$99.00</span>
                           <div class="quantity">
@@ -340,7 +350,8 @@
                         </li>
                         <li class="mini_cart_item">
                           <a href="#" class="remove"><i class="far fa-times"></i></a>
-                          <a href="shop-details.html" class="img"><img src="@/assets/img/cart/cat-img-2.jpg" alt="Cart Image"></a>
+                          <a href="shop-details.html" class="img"><img src="@/assets/img/cart/cat-img-2.jpg"
+                              alt="Cart Image"></a>
                           <a href="shop-details.html" class="product-title">Boss Chair</a>
                           <span class="amount">$80.00</span>
                           <div class="quantity">
@@ -381,8 +392,10 @@
         <div class="row g-5 align-items-center">
           <div class="col-lg-6 position-relative">
             <div class="hero-content">
-              <h1 class="hero-title wow animate__fadeInUp" data-wow-delay="0.50s">The Most Biggest <span class="underline">Bookstore</span> in the world</h1>
-              <p class="hero-text wow animate__fadeInUp" data-wow-delay="0.75s">We deliver books all over the world 10,000+ books in stock.</p>
+              <h1 class="hero-title wow animate__fadeInUp" data-wow-delay="0.50s">The Most Biggest <span
+                  class="underline">Bookstore</span> in the world</h1>
+              <p class="hero-text wow animate__fadeInUp" data-wow-delay="0.75s">We deliver books all over the world
+                10,000+ books in stock.</p>
               <a class="vs-btn wow animate__flipInX" data-wow-delay="0.95s" href="shop.html">Explore More</a>
             </div>
           </div>
@@ -394,9 +407,12 @@
         </div>
       </div>
     </div>
-    <span class="shape-mockup element1 z-index1  d-xxl-block d-none" data-wow-delay="0.80s" style="right: 0px; top: -10px;"><img src="@/assets/img/shapes/hero-shape2.svg" alt="Hero shape"></span>
-    <span class="shape-mockup element2 z-index1  d-xxl-block d-none" data-wow-delay="0.80s" style="left: 0px; bottom: -10px;"><img src="@/assets/img/shapes/hero-shape3.svg" alt="Hero shape"></span>
-    <span class="shape-mockup z-index1 wow animate__fadeInLeft d-xxl-block d-none" data-wow-delay="0.80s" style="left: 0px; top: 0px;"><img src="@/assets/img/shapes/hero-shape1.svg" alt="Hero shape"></span>
+    <span class="shape-mockup element1 z-index1  d-xxl-block d-none" data-wow-delay="0.80s"
+      style="right: 0px; top: -10px;"><img src="@/assets/img/shapes/hero-shape2.svg" alt="Hero shape"></span>
+    <span class="shape-mockup element2 z-index1  d-xxl-block d-none" data-wow-delay="0.80s"
+      style="left: 0px; bottom: -10px;"><img src="@/assets/img/shapes/hero-shape3.svg" alt="Hero shape"></span>
+    <span class="shape-mockup z-index1 wow animate__fadeInLeft d-xxl-block d-none" data-wow-delay="0.80s"
+      style="left: 0px; top: 0px;"><img src="@/assets/img/shapes/hero-shape1.svg" alt="Hero shape"></span>
   </section>
   <!-- Trending Product Start -->
   <section class="trending-layout1 space">
@@ -407,8 +423,8 @@
         <a class="vs-btn wow animate__flipInX" data-wow-delay="0.30s" href="shop.html">View More</a>
       </div>
       <div class="row g-4">
-        <div class="col-xl-2 col-md-4 col-sm-6">
-          <div class="product-style1 wow animate__fadeInUp" data-wow-delay="0.30s">
+        <div class="col-xl-2 col-md-4 col-sm-6" v-for="item in 6" :key="index">
+          <div class="product-style1 wow animate__fadeInUp" data-wow-delay="0.30s" >
             <div class="product-img">
               <img src="@/assets/img/product/product-img-1-1.jpg" alt="product image">
               <div class="product-btns">
@@ -437,156 +453,7 @@
             </div>
           </div>
         </div>
-        <div class="col-xl-2 col-md-4 col-sm-6">
-          <div class="product-style1 wow animate__fadeInUp" data-wow-delay="0.40s">
-            <div class="product-img">
-              <img src="@/assets/img/product/product-img-1-2.jpg" alt="product image">
-              <div class="product-btns">
-                <a href="wishlist.html" class="icon-btn wishlist">
-                  <i class="far fa-heart"></i>
-                </a>
-                <a href="cart.html" class="icon-btn cart">
-                  <i class="fa-solid fa-basket-shopping"></i>
-                </a>
-              </div>
-              <ul class="post-box">
-                <li>Hot</li>
-                <li>-30%</li>
-              </ul>
-            </div>
-            <div class="product-content">
-              <div class="product-rating">
-                <span class="star"><i class="fas fa-star"></i> (4.5)</span>
-                <ul class="price-list">
-                  <li><del>$39.99</del></li>
-                  <li>$30.00</li>
-                </ul>
-              </div>
-              <span class="product-author"><strong>By:</strong> H Abdul</span>
-              <h2 class="product-title"> <a href="shop.html">Ali Tofail Tu</a></h2>
-            </div>
-          </div>
-        </div>
-        <div class="col-xl-2 col-md-4 col-sm-6">
-          <div class="product-style1 wow animate__fadeInUp" data-wow-delay="0.50s">
-            <div class="product-img">
-              <img src="@/assets/img/product/product-img-1-3.jpg" alt="product image">
-              <div class="product-btns">
-                <a href="wishlist.html" class="icon-btn wishlist">
-                  <i class="far fa-heart"></i>
-                </a>
-                <a href="cart.html" class="icon-btn cart">
-                  <i class="fa-solid fa-basket-shopping"></i>
-                </a>
-              </div>
-              <ul class="post-box">
-                <li>Hot</li>
-                <li>-30%</li>
-              </ul>
-            </div>
-            <div class="product-content">
-              <div class="product-rating">
-                <span class="star"><i class="fas fa-star"></i> (4.5)</span>
-                <ul class="price-list">
-                  <li><del>$39.99</del></li>
-                  <li>$30.00</li>
-                </ul>
-              </div>
-              <span class="product-author"><strong>By:</strong> D Bellingham</span>
-              <h2 class="product-title"><a href="shop.html">Green Journy</a></h2>
-            </div>
-          </div>
-        </div>
-        <div class="col-xl-2 col-md-4 col-sm-6">
-          <div class="product-style1 wow animate__fadeInUp" data-wow-delay="0.60s">
-            <div class="product-img">
-              <img src="@/assets/img/product/product-img-1-4.jpg" alt="product image">
-              <div class="product-btns">
-                <a href="wishlist.html" class="icon-btn wishlist">
-                  <i class="far fa-heart"></i>
-                </a>
-                <a href="cart.html" class="icon-btn cart">
-                  <i class="fa-solid fa-basket-shopping"></i>
-                </a>
-              </div>
-              <ul class="post-box">
-                <li>Hot</li>
-                <li>-30%</li>
-              </ul>
-            </div>
-            <div class="product-content">
-              <div class="product-rating">
-                <span class="star"><i class="fas fa-star"></i> (4.5)</span>
-                <ul class="price-list">
-                  <li><del>$39.99</del></li>
-                  <li>$30.00</li>
-                </ul>
-              </div>
-              <span class="product-author"><strong>By:</strong> Alex Jhon</span>
-              <h2 class="product-title"><a href="shop.html">Fefcenting Pesentin</a></h2>
-            </div>
-          </div>
-        </div>
-        <div class="col-xl-2 col-md-4 col-sm-6">
-          <div class="product-style1 wow animate__fadeInUp" data-wow-delay="0.70s">
-            <div class="product-img">
-              <img src="@/assets/img/product/product-img-1-5.jpg" alt="product image">
-              <div class="product-btns">
-                <a href="wishlist.html" class="icon-btn wishlist">
-                  <i class="far fa-heart"></i>
-                </a>
-                <a href="cart.html" class="icon-btn cart">
-                  <i class="fa-solid fa-basket-shopping"></i>
-                </a>
-              </div>
-              <ul class="post-box">
-                <li>Hot</li>
-                <li>-30%</li>
-              </ul>
-            </div>
-            <div class="product-content">
-              <div class="product-rating">
-                <span class="star"><i class="fas fa-star"></i> (4.5)</span>
-                <ul class="price-list">
-                  <li><del>$39.99</del></li>
-                  <li>$30.00</li>
-                </ul>
-              </div>
-              <span class="product-author"><strong>By:</strong> Nicola joi</span>
-              <h2 class="product-title"><a href="shop.html">Tevely Entiamile</a></h2>
-            </div>
-          </div>
-        </div>
-        <div class="col-xl-2 col-md-4 col-sm-6">
-          <div class="product-style1 wow animate__fadeInUp" data-wow-delay="0.80s">
-            <div class="product-img">
-              <img src="@/assets/img/product/product-img-1-6.jpg" alt="product image">
-              <div class="product-btns">
-                <a href="wishlist.html" class="icon-btn wishlist">
-                  <i class="far fa-heart"></i>
-                </a>
-                <a href="cart.html" class="icon-btn cart">
-                  <i class="fa-solid fa-basket-shopping"></i>
-                </a>
-              </div>
-              <ul class="post-box">
-                <li>Hot</li>
-                <li>-30%</li>
-              </ul>
-            </div>
-            <div class="product-content">
-              <div class="product-rating">
-                <span class="star"><i class="fas fa-star"></i> (4.5)</span>
-                <ul class="price-list">
-                  <li><del>$39.99</del></li>
-                  <li>$30.00</li>
-                </ul>
-              </div>
-              <span class="product-author"><strong>By:</strong> Fahim Al Bashar</span>
-              <h2 class="product-title"><a href="shop.html">Gmerll Femed</a></h2>
-            </div>
-          </div>
-        </div>
+        
       </div>
     </div>
   </section>
@@ -596,7 +463,8 @@
     <div class="container">
       <div class="row g-4">
         <div class="col-xl-6 col-lg-6">
-          <div class="offer-style1 wow animate__fadeInLeft" data-wow-delay="0.30s" data-bg-src="@/assets/img/bg/offer-bg1.jpg">
+          <div class="offer-style1 wow animate__fadeInLeft" data-wow-delay="0.30s"
+            data-bg-src="@/assets/img/bg/offer-bg1.jpg">
             <div class="offer-img">
               <img src="@/assets/img/offer/offer-img1.png" alt="offer image">
             </div>
@@ -612,11 +480,14 @@
               <p class="offer-price">Only From <span>$85.00</span></p>
               <a class="vs-btn" href="shop.html">Shop Now</a>
             </div>
-            <span class="shape-mockup element1 z-index1  d-xxl-block d-none" data-wow-delay="0.80s" style="right: 0px; bottom: -5px;"><img src="@/assets/img/shapes/offer-shape1.png" alt="offer shape"></span>
+            <span class="shape-mockup element1 z-index1  d-xxl-block d-none" data-wow-delay="0.80s"
+              style="right: 0px; bottom: -5px;"><img src="@/assets/img/shapes/offer-shape1.png"
+                alt="offer shape"></span>
           </div>
         </div>
         <div class="col-xl-6 col-lg-6">
-          <div class="offer-style1 white-style wow animate__fadeInRight" data-wow-delay="0.30s" data-bg-src="@/assets/img/bg/offer-bg2.jpg">
+          <div class="offer-style1 white-style wow animate__fadeInRight" data-wow-delay="0.30s"
+            data-bg-src="@/assets/img/bg/offer-bg2.jpg">
             <div class="offer-img">
               <img src="@/assets/img/offer/offer-img1.png" alt="offer image">
             </div>
@@ -632,7 +503,9 @@
               <p class="offer-price">Only From <span>$85.00</span></p>
               <a class="vs-btn" href="shop.html">Shop Now</a>
             </div>
-            <span class="shape-mockup element1 z-index1  d-xxl-block d-none" data-wow-delay="0.80s" style="right: 0px; bottom: -5px;"><img src="@/assets/img/shapes/offer-shape2.png" alt="offer shape"></span>
+            <span class="shape-mockup element1 z-index1  d-xxl-block d-none" data-wow-delay="0.80s"
+              style="right: 0px; bottom: -5px;"><img src="@/assets/img/shapes/offer-shape2.png"
+                alt="offer shape"></span>
           </div>
         </div>
       </div>
@@ -904,9 +777,11 @@
             <h2 class="selling-title wow animate__fadeInUp" data-wow-delay="0.20s">Best Seller Author Of The Month</h2>
             <h4 class="author-name wow animate__fadeInUp" data-wow-delay="0.30s">Joseph Martin</h4>
             <span class="published wow animate__fadeInUp" data-wow-delay="0.40s">30+ Published Book</span>
-            <p class="selling-text wow animate__fadeInUp" data-wow-delay="0.50s">Lorem ipsum dolor a amet, consectetur adipiscing elit, eiusmod tempor incididunt
+            <p class="selling-text wow animate__fadeInUp" data-wow-delay="0.50s">Lorem ipsum dolor a amet, consectetur
+              adipiscing elit, eiusmod tempor incididunt
               ut labore et dolore magna aliqua. Ut eim ad minim veniam, quis nostrud exercitation ullamco
-              laboris nisi aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum.</p>
+              laboris nisi aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit
+              esse cillum.</p>
             <a class="vs-btn wow animate__flipInX" data-wow-delay="0.60s" href="#">Read More</a>
           </div>
         </div>
@@ -1599,7 +1474,8 @@
             <div class="title-area text-left wow animate__fadeInUp title-anime animation-style5" data-wow-delay="0.25s">
               <span class="sec-subtitle  left-shape justify-content-center title-anime__title">Testimonials</span>
               <h2 class="sec-title title-anime__title">What Our Clint’s Feedback And review</h2>
-              <p class="sec-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit, eiusmod tempor inc ididunt ut labore et dolore magna aliqua.</p>
+              <p class="sec-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit, eiusmod tempor inc ididunt ut
+                labore et dolore magna aliqua.</p>
             </div>
             <div class="vs-testi__items wow animate__fadeInUp" data-wow-delay="0.35s">
               <div class="vs-carousel testi-slider" data-autoplay="true" data-fade="true">
@@ -1623,7 +1499,8 @@
                   </div>
                   <div class="vs-testi__content">
                     <p class="vs-testi__text">
-                      <span class="text-highlight"><img class="icon" src="@/assets/img/testimonial/testi-icon1.png" alt="icon"> Lorem ipsum dolor sit a met!</span>
+                      <span class="text-highlight"><img class="icon" src="@/assets/img/testimonial/testi-icon1.png"
+                          alt="icon"> Lorem ipsum dolor sit a met!</span>
                       “ When you work with Los Angeles House Cleaners Refal Agen cleaning room breathe easy because your
                       home will soon When yowork with Angeles House Cleaners Referal Agency cleaning breathe ”
                     </p>
@@ -1649,7 +1526,8 @@
                   </div>
                   <div class="vs-testi__content">
                     <p class="vs-testi__text">
-                      <span class="text-highlight"><img class="icon" src="@/assets/img/testimonial/testi-icon1.png" alt="icon"> Lorem ipsum dolor sit a met!</span>
+                      <span class="text-highlight"><img class="icon" src="@/assets/img/testimonial/testi-icon1.png"
+                          alt="icon"> Lorem ipsum dolor sit a met!</span>
                       “ When you work with Los Angeles House Cleaners Refal Agen cleaning room breathe easy because your
                       home will soon When yowork with Angeles House Cleaners Referal Agency cleaning breathe ”
                     </p>
@@ -1682,11 +1560,13 @@
         <h2 class="sec-title title-anime__title">Blog And News</h2>
         <a class="vs-btn wow animate__flipInX" data-wow-delay="0.50s" href="blog.html">View More</a>
       </div>
-      <div class="row vs-carousel blog-carousel wow animate__fadeInUp" data-wow-delay="0.25s" data-arrows="true" data-autoplay="true" data-slide-show="3" data-lg-slide-show="2" data-md-slide-show="2" data-center-mode="true">
+      <div class="row vs-carousel blog-carousel wow animate__fadeInUp" data-wow-delay="0.25s" data-arrows="true"
+        data-autoplay="true" data-slide-show="3" data-lg-slide-show="2" data-md-slide-show="2" data-center-mode="true">
         <div class="col-lg-4 col-md-6">
           <div class="vs-blog blog-style1">
             <div class="blog-img">
-              <a href="blog-details.html"><img class="blog-img__img" src="@/assets/img/blog/blog-img-1-1.jpg" alt="Blog Image"></a>
+              <a href="blog-details.html"><img class="blog-img__img" src="@/assets/img/blog/blog-img-1-1.jpg"
+                  alt="Blog Image"></a>
               <div class="blog-date">
                 <span class="day"><strong class="month">15</strong>may</span>
               </div>
@@ -1717,7 +1597,8 @@
         <div class="col-lg-4 col-md-6">
           <div class="vs-blog blog-style1">
             <div class="blog-img">
-              <a href="blog-details.html"><img class="blog-img__img" src="@/assets/img/blog/blog-img-1-2.jpg" alt="Blog Image"></a>
+              <a href="blog-details.html"><img class="blog-img__img" src="@/assets/img/blog/blog-img-1-2.jpg"
+                  alt="Blog Image"></a>
               <div class="blog-date">
                 <span class="day"><strong class="month">16</strong>may</span>
               </div>
@@ -1748,7 +1629,8 @@
         <div class="col-lg-4 col-md-6">
           <div class="vs-blog blog-style1">
             <div class="blog-img">
-              <a href="blog-details.html"><img class="blog-img__img" src="@/assets/img/blog/blog-img-1-3.jpg" alt="Blog Image"></a>
+              <a href="blog-details.html"><img class="blog-img__img" src="@/assets/img/blog/blog-img-1-3.jpg"
+                  alt="Blog Image"></a>
               <div class="blog-date">
                 <span class="day"><strong class="month">16</strong>may</span>
               </div>
@@ -1779,7 +1661,8 @@
         <div class="col-lg-4 col-md-6">
           <div class="vs-blog blog-style1">
             <div class="blog-img">
-              <a href="blog-details.html"><img class="blog-img__img" src="@/assets/img/blog/blog-img-1-4.jpg" alt="Blog Image"></a>
+              <a href="blog-details.html"><img class="blog-img__img" src="@/assets/img/blog/blog-img-1-4.jpg"
+                  alt="Blog Image"></a>
               <div class="blog-date">
                 <span class="day"><strong class="month">16</strong>may</span>
               </div>
@@ -1810,7 +1693,8 @@
         <div class="col-lg-4 col-md-6">
           <div class="vs-blog blog-style1">
             <div class="blog-img">
-              <a href="blog-details.html"><img class="blog-img__img" src="@/assets/img/blog/blog-img-1-5.jpg" alt="Blog Image"></a>
+              <a href="blog-details.html"><img class="blog-img__img" src="@/assets/img/blog/blog-img-1-5.jpg"
+                  alt="Blog Image"></a>
               <div class="blog-date">
                 <span class="day"><strong class="month">16</strong>may</span>
               </div>
@@ -1885,7 +1769,8 @@
         <div class="row g-5 justify-content-between">
           <div class="col-md-6 col-lg-6 col-xl-auto">
             <div class="widget widget_nav_menu footer-widget">
-              <h3 class="widget_title">Explore Us<span class="title-shape"><img src="@/assets/img/shapes/footer-line-shape.svg" alt="Shape Image"></span></h3>
+              <h3 class="widget_title">Explore Us<span class="title-shape"><img
+                    src="@/assets/img/shapes/footer-line-shape.svg" alt="Shape Image"></span></h3>
               <ul class="menu">
                 <li><a href="about.html"><i class="far fa-angle-right"></i> About Us</a></li>
                 <li><a href="#"><i class="far fa-angle-right"></i> Loyalty Program</a></li>
@@ -1898,7 +1783,8 @@
           </div>
           <div class="col-md-6 col-lg-6 col-xl-auto">
             <div class="widget widget_nav_menu footer-widget">
-              <h3 class="widget_title">Services <span class="title-shape"><img src="@/assets/img/shapes/footer-line-shape.svg" alt="Shape Image"></span></h3>
+              <h3 class="widget_title">Services <span class="title-shape"><img
+                    src="@/assets/img/shapes/footer-line-shape.svg" alt="Shape Image"></span></h3>
               <ul class="menu">
                 <li><a href="#"><i class="far fa-angle-right"></i> Help Center</a></li>
                 <li><a href="#"><i class="far fa-angle-right"></i> Returns</a></li>
@@ -1911,7 +1797,8 @@
           </div>
           <div class="col-md-6 col-lg-6 col-xl-auto">
             <div class="widget widget_nav_menu footer-widget">
-              <h3 class="widget_title">Categories<span class="title-shape"><img src="@/assets/img/shapes/footer-line-shape.svg" alt="Shape Image"></span></h3>
+              <h3 class="widget_title">Categories<span class="title-shape"><img
+                    src="@/assets/img/shapes/footer-line-shape.svg" alt="Shape Image"></span></h3>
               <ul class="menu footer-menu">
                 <li><a href="#"><i class="far fa-angle-right"></i> Action</a></li>
                 <li><a href="#"><i class="far fa-angle-right"></i> Comedy</a></li>
@@ -1930,12 +1817,15 @@
           </div>
           <div class="col-md-6 col-lg-6 col-xl-auto">
             <div class="widget widget_nav_menu footer-widget">
-              <h3 class="widget_title">Contact<span class="title-shape"><img src="@/assets/img/shapes/footer-line-shape.svg" alt="Shape Image"></span></h3>
+              <h3 class="widget_title">Contact<span class="title-shape"><img
+                    src="@/assets/img/shapes/footer-line-shape.svg" alt="Shape Image"></span></h3>
               <div class="list-style1">
                 <ul class="list-unstyled">
-                  <li><i class="fas fa-map-marked-alt"></i> <a href="#">Willow Creek, # 32/65 Colorado United State Of America</a></li>
+                  <li><i class="fas fa-map-marked-alt"></i> <a href="#">Willow Creek, # 32/65 Colorado United State Of
+                      America</a></li>
                   <li><i class="fas fa-envelope"></i><a href="mailto:example@ebokz.com">example@ebokz.com</a></li>
-                  <li><i class="fa-solid fa-headset"></i> <a href="tel:+0061365000299">+(006) 1365 000 29</a> <a href="tel:+0061365000299">+(006) 1365 000 29</a></li>
+                  <li><i class="fa-solid fa-headset"></i> <a href="tel:+0061365000299">+(006) 1365 000 29</a> <a
+                      href="tel:+0061365000299">+(006) 1365 000 29</a></li>
                 </ul>
               </div>
             </div>
@@ -1987,31 +1877,38 @@
 </template>
 
 <script setup>
-   import { onMounted } from 'vue';
-    onMounted(() => {
-      const scripts = [
-        './src/assets/js/vendor/jquery-3.7.1.min.js',
-        './src/assets/js/bootstrap.min.js',
-        './src/assets/js/slick.min.js',
-        './src/assets/js/jquery.magnific-popup.min.js',
-        './src/assets/js/imagesloaded.pkgd.min.js',
-        './src/assets/js/isotope.pkgd.min.js',
-        './src/assets/js/gsap.min.js',
-        './src/assets/js/ScrollTrigger.min.js',
-        './src/assets/js/gsap-scroll-to-plugin.js',
-        './src/assets/js/SplitText.js',
-        './src/assets/js/lenis.min.js',
-        './src/assets/js/wow.min.js',
-        './src/assets/js/jquery.nice-select.min.js',
-        './src/assets/js/nouislider.min.js',
-        './src/assets/js/main.js'
-      ];
+import { onMounted, ref } from 'vue';
+import { getCategory } from '@/api/category';
 
-      scripts.forEach(src => {
-        const script = document.createElement('script');
-        script.src = src;
-        script.async = false; 
-        document.body.appendChild(script);
-      });
-    });
+
+const categories = ref([]);
+onMounted(() => {
+  getCategory().then(res => {
+    categories.value = res.categories;
+  })
+  const scripts = [
+    './src/assets/js/vendor/jquery-3.7.1.min.js',
+    './src/assets/js/bootstrap.min.js',
+    './src/assets/js/slick.min.js',
+    './src/assets/js/jquery.magnific-popup.min.js',
+    './src/assets/js/imagesloaded.pkgd.min.js',
+    './src/assets/js/isotope.pkgd.min.js',
+    './src/assets/js/gsap.min.js',
+    './src/assets/js/ScrollTrigger.min.js',
+    './src/assets/js/gsap-scroll-to-plugin.js',
+    './src/assets/js/SplitText.js',
+    './src/assets/js/lenis.min.js',
+    './src/assets/js/wow.min.js',
+    './src/assets/js/jquery.nice-select.min.js',
+    './src/assets/js/nouislider.min.js',
+    './src/assets/js/main.js'
+  ];
+
+  scripts.forEach(src => {
+    const script = document.createElement('script');
+    script.src = src;
+    script.async = false;
+    document.body.appendChild(script);
+  });
+});
 </script>
