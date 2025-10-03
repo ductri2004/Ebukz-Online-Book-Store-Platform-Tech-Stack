@@ -1,9 +1,13 @@
 <template>
+    <HomeHeader />
     <router-view></router-view>
+    <HomeFooter />
 </template>
 
 <script setup>
 import { onMounted, ref } from 'vue';
+import HomeHeader from './home-header.vue';
+import HomeFooter from './home-footer.vue';
 // Import CSS files
 import "@/assets/css/bootstrap.min.css"
 import "@/assets/css/fontawesome.min.css"
