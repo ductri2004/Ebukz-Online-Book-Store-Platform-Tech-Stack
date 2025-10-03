@@ -9,9 +9,14 @@ const routes = [
   },
   {
     path: '/home',
-    name: 'home',
-    component: () => import('@/views/home/home.vue'),
-    meta: { requiresAuth: true }
+    component: () => import('@/views/home/home-layout.vue'),
+    children: [
+      {
+        path: '',
+        name: 'home',
+        component: () => import('@/views/home/home.vue'),
+      },
+    ]
   },
   {
     path: '/login',
@@ -29,11 +34,11 @@ const routes = [
     component: () => import('@/views/auth/reset-password.vue'),
     beforeEnter: (to, from, next) => {
       const code = store.getters.code;
-      console.log(code);      
-      if(code){
+      console.log(code);
+      if (code) {
         next();
       }
-      else{
+      else {
         next({ name: 'home' });
       }
     }
@@ -51,8 +56,8 @@ router.beforeEach((to, from, next) => {
   if (to.meta.requiresAuth && !isLoggedIn) {
     ElMessage.error('Bạn cần đăng nhập')
     next({ name: 'login' })
-  } else {    
-    next() 
+  } else {
+    next()
   }
 })
 export default router

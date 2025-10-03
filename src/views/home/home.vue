@@ -1877,38 +1877,5 @@
 </template>
 
 <script setup>
-import { onMounted, ref } from 'vue';
-import { getCategory } from '@/api/category';
 
-
-const categories = ref([]);
-onMounted(() => {
-  getCategory().then(res => {
-    categories.value = res.categories;
-  })
-  const scripts = [
-    './src/assets/js/vendor/jquery-3.7.1.min.js',
-    './src/assets/js/bootstrap.min.js',
-    './src/assets/js/slick.min.js',
-    './src/assets/js/jquery.magnific-popup.min.js',
-    './src/assets/js/imagesloaded.pkgd.min.js',
-    './src/assets/js/isotope.pkgd.min.js',
-    './src/assets/js/gsap.min.js',
-    './src/assets/js/ScrollTrigger.min.js',
-    './src/assets/js/gsap-scroll-to-plugin.js',
-    './src/assets/js/SplitText.js',
-    './src/assets/js/lenis.min.js',
-    './src/assets/js/wow.min.js',
-    './src/assets/js/jquery.nice-select.min.js',
-    './src/assets/js/nouislider.min.js',
-    './src/assets/js/main.js'
-  ];
-
-  scripts.forEach(src => {
-    const script = document.createElement('script');
-    script.src = src;
-    script.async = false;
-    document.body.appendChild(script);
-  });
-});
 </script>
