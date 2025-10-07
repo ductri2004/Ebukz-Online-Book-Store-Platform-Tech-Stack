@@ -1,8 +1,8 @@
 <template>
     <div class="flex">
         <SideBar></SideBar>
-        <div class="p-6">
-            <router-view class="flex-1"></router-view>
+        <div class="p-6 flex-1">
+            <router-view></router-view>
         </div>
     </div>
 </template>

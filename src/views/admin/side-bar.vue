@@ -2,10 +2,10 @@
     <section>
         <div>
             <div class="h-16 w-full bg-gray-700 text-white flex items-center px-4">
-                <div class="text-lg font-bold">Admin Dashboard</div>
+                <div class="text-lg font-bold uppercase">Trang quản lý</div>
             </div>  
         </div>
-        <div class="h-screen w-60 bg-gray-800 text-gray-500 flex flex-col p-4 gap-5 \">
+        <div class="h-screen w-60 bg-gray-800 text-gray-500 flex flex-col p-4 gap-3">
             <router-link to="/admin/order" class=" rounded px-4 py-2 flex gap-3 items-center cursor-pointer" :class="{'text-white bg-gray-700': selectedMenu === 'dashboard'}" @click="selectedMenu = 'dashboard'">
                 <i class="fa-solid fa-clipboard-list"></i>
                 <span>Quản lý đơn hàng</span>

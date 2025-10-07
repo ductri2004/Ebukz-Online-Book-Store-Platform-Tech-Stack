@@ -1,5 +1,4 @@
 import { createRouter, createWebHistory } from 'vue-router'
-import store from '@/store'
 import { ElMessage } from 'element-plus'
 
 const routes = [
@@ -42,22 +41,22 @@ const routes = [
       {
         path: 'book',
         name: 'admin-book',
-        component: () => import('@/views/admin/admin-book.vue'),
+        component: () => import('@/views/admin/book/admin-book.vue'),
       },
       {
         path: 'order',
         name: 'admin-order',
-        component: () => import('@/views/admin/admin-order.vue'),
+        component: () => import('@/views/admin/order/admin-order.vue'),
       },
       {
         path: 'report',
         name: 'admin-report',
-        component: () => import('@/views/admin/admin-report.vue'),
+        component: () => import('@/views/admin/report/admin-report.vue'),
       },
       {
         path: 'warehouse',
         name: 'admin-warehouse',
-        component: () => import('@/views/admin/admin-warehouse.vue'),
+        component: () => import('@/views/admin/warehouse/admin-warehouse.vue'),
       }
     ]
   }
@@ -68,11 +67,14 @@ const router = createRouter({
 })
 router.beforeEach((to, from, next) => {
   const user = localStorage.getItem('user');
-  const isAdmin = user ? JSON.parse(user).QUYEN == 'admin' : false;  
-  if(to.meta.requiresAdmin && isAdmin){
-    next();
-  }else{
+  const isAdmin = user ? JSON.parse(user).QUYEN == 'admin' : false;   
+  console.log(!to.meta.requiresAdmin);
+   
+  if(to.meta.requiresAdmin && !isAdmin){
     ElMessage.error('Bạn không có quyền truy cập trang này!');
+    next('/');
+  }else{
+    next();
   }
 })
 
