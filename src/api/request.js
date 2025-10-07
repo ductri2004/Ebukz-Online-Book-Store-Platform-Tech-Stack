@@ -21,4 +21,19 @@ request.interceptors.response.use(
   }
 )
 
+export async function getBooks() {
+  try {
+    // use the configured axios instance so interceptors and baseURL are applied
+    const res = await request({
+      url: '/book-list',
+      method: 'get',
+    })
+    // `request` interceptor already returns `response.data`, so `res` is the payload
+    return res;
+  } catch (error) {
+    console.error("❌ Lỗi khi tải danh sách sách:", error);
+    return [];
+  }
+}
+
 export default request

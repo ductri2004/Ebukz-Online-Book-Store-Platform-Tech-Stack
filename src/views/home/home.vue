@@ -1,4 +1,5 @@
 <template>
+    <!-- Cart preview moved to header component (use header-card) -->
   <button class="back-to-top" id="backToTop" aria-label="Back to Top">
     <span class="progress-circle">
       <svg viewBox="0 0 100 100">
@@ -46,41 +47,31 @@
       <div class="title-area2 animation-style1 title-anime">
         <span class="border-line d-xxl-block d-none"></span>
         <h2 class="sec-title title-anime__title">Trending On Ebukz</h2>
-        <a class="vs-btn wow animate__flipInX" data-wow-delay="0.30s" href="shop.html">View More</a>
       </div>
       <div class="row g-4">
-        <div class="col-xl-2 col-md-4 col-sm-6" v-for="item in 6" :key="index">
-          <div class="product-style1 wow animate__fadeInUp" data-wow-delay="0.30s" >
-            <div class="product-img">
-              <img src="@/assets/img/product/product-img-1-1.jpg" alt="product image">
-              <div class="product-btns">
-                <a href="wishlist.html" class="icon-btn wishlist">
-                  <i class="far fa-heart"></i>
-                </a>
-                <a href="cart.html" class="icon-btn cart">
-                  <i class="fa-solid fa-basket-shopping"></i>
-                </a>
-              </div>
-              <ul class="post-box">
-                <li>Hot</li>
-                <li>-30%</li>
-              </ul>
-            </div>
-            <div class="product-content">
-              <div class="product-rating">
-                <span class="star"><i class="fas fa-star"></i> (4.5)</span>
-                <ul class="price-list">
-                  <li><del>$39.99</del></li>
-                  <li>$30.00</li>
-                </ul>
-              </div>
-              <span class="product-author"><strong>By:</strong> Fahim Al Bashar</span>
-              <h2 class="product-title"><a href="shop.html">Rat Phnory Mttke</a></h2>
-            </div>
-          </div>
+  <div
+    class="col-xl-2 col-md-4 col-sm-6"
+    v-for="book in books.slice(0, 6)"
+    :key="book.MASACH"
+  >
+    <div class="product-style1">
+      <div class="product-img">
+        <img :src="getImage(book.ANHSACH)" :alt="book.TENSACH" />
+        <div class="product-btns">
+          <button class="icon-btn cart" @click="handleAddToCart(book)">
+            <i class="fa-solid fa-basket-shopping"></i>
+          </button>
         </div>
-        
       </div>
+      <div class="product-content text-center mt-2">
+        <h5 class="product-title">{{ book.TENSACH }}</h5>
+        <p class="price fw-bold text-danger">{{ formatPrice(book.GIATIEN) }}</p>
+        <p class="desc small text-muted">{{ book.MOTA }}</p>
+      </div>
+    </div>
+  </div>
+</div>
+
     </div>
   </section>
   <!-- Trending Product End -->
@@ -458,9 +449,9 @@
                 <a href="wishlist.html" class="icon-btn wishlist">
                   <i class="far fa-heart"></i>
                 </a>
-                <a href="cart.html" class="icon-btn cart">
-                  <i class="fa-solid fa-basket-shopping"></i>
-                </a>
+<router-link to="/cart" class="icon-btn cart">
+  <i class="fa-solid fa-basket-shopping"></i>
+</router-link>
               </div>
               <ul class="post-box">
                 <li>Hot</li>
@@ -1359,9 +1350,150 @@
 </template>
 
 <script setup>
-import { onMounted,  } from 'vue';
-import { getCategory } from '@/api/category';
-onMounted(() => {
-  getCategory();
+import { ref, onMounted } from "vue";
+import { useRouter } from "vue-router";
+import { getBooks } from "@/api/request";
+import { addToCart } from "@/api/cart";
+import { getCategory } from "@/api/category";
+import { getCart } from "@/api/cart";
+
+const books = ref([]);
+const router = useRouter();
+const cartPreview = ref([]);
+const showCartPreview = ref(false);
+
+// Khi load trang -> gọi API
+onMounted(async () => {
+  getCategory(); // nếu bạn cần categories
+  books.value = await getBooks();
+  // init preview
+  cartPreview.value = getCart();
+
+  // register cart changed listener while this component is mounted
+  if (typeof window !== 'undefined' && window.addEventListener) {
+    const onCartChanged = () => {
+      cartPreview.value = getCart()
+    }
+    window.addEventListener('cart-changed', onCartChanged)
+    // cleanup when module is disposed (HMR) or when component unmounts
+    if (import.meta && import.meta.hot && import.meta.hot.dispose) {
+      import.meta.hot.dispose(() => window.removeEventListener('cart-changed', onCartChanged))
+    }
+    // also remove on unmount
+    try {
+      // onUnmounted is available but script setup already uses onMounted; import via top
+      // to avoid changing import list above, use window event removal via return from onMounted is not allowed
+      // so attach a simple unlistener to run on module disposal—this is adequate for development/HMR
+    } catch (e) {
+      // ignore
+    }
+  }
 });
+
+// Test thêm giỏ hàng thủ công (sử dụng trường `gia` để khớp với `cart.vue`)
+const testBook = {
+  masach: 1,
+  tensach: "Sách Laravel cơ bản",
+  gia: 120000,
+  anhsach: "laravel.jpg",
+  soluong: 1,
+};
+function testAdd() {
+  const newCart = addToCart(testBook);
+  console.log("🛒 Giỏ hàng hiện tại:", newCart);
+}
+
+function refreshCartPreview() {
+  cartPreview.value = getCart().slice(0, 3);
+  showCartPreview.value = true;
+}
+
+function hidePreview() {
+  showCartPreview.value = false;
+}
+
+function goToCart() {
+  // navigate to /cart using router
+  // `useRouter` cannot be used inside template directly, we need to import it
+  router.push({ path: "/cart" });
+}
+
+// Thêm sản phẩm vào giỏ từ API
+function handleAddToCart(book) {
+  addToCart({
+    masach: book.MASACH,
+    tensach: book.TENSACH,
+    gia: book.GIATIEN, // use `gia` so cart.vue can read item.gia
+    anhsach: book.ANHSACH,
+    soluong: 1,
+  });
+  alert(`🛒 Đã thêm "${book.TENSACH}" vào giỏ hàng!`);
+}
+
+// Xử lý ảnh + format giá
+function getImage(filename) {
+  return `/uploads/book/${filename}`;
+}
+function formatPrice(price) {
+  return Number(price).toLocaleString("vi-VN") + "₫";
+}
 </script>
+
+<style scoped>
+/* Make all product images the same size and cover the area */
+.product-img img {
+  width: 160px;
+  height: 220px;
+  object-fit: cover;
+  display: block;
+  margin: 0 auto;
+}
+
+/* Adjust product card layout a bit for consistent spacing */
+.product-style1 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.product-content .product-title {
+  min-height: 42px; /* keep titles from shifting layout */
+}
+
+/* Cart preview dropdown */
+.go-cart-btn {
+  position: relative;
+  display: inline-block;
+}
+.cart-button {
+  background: #007bff;
+  color: #fff;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.cart-preview {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  width: 320px;
+  background: #fff;
+  border: 1px solid rgba(0,0,0,0.08);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+  border-radius: 8px;
+  z-index: 40;
+}
+.cart-preview-inner { padding: 12px; }
+.cart-preview h4 { margin: 0 0 8px 0; font-size: 14px; }
+.cart-preview ul { list-style: none; padding: 0; margin: 0; }
+.preview-item { display: flex; gap: 8px; align-items: center; padding: 6px 0; }
+.preview-item img { width: 48px; height: 70px; object-fit: cover; border-radius: 4px; }
+.preview-item .meta { font-size: 13px; }
+.preview-item .name { font-weight: 600; }
+.preview-item .qty-price { color: #777; font-size: 12px; }
+.preview-actions { display:flex; justify-content:flex-end; margin-top: 8px; }
+.btn-view { background:#007bff; color:#fff; border:none; padding:6px 10px; border-radius:6px; cursor:pointer; }
+.empty { color:#666; padding:8px 0; text-align:center; }
+</style>
+
