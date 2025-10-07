@@ -40,3 +40,11 @@ export function resetPassword(data) {
   })
 }
 
+
+export function refreshToken() {
+  return request({
+    url: '/refresh',
+    method: 'get',
+  })
+}
+

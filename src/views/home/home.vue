@@ -1359,4 +1359,9 @@
 </template>
 
 <script setup>
+import { onMounted,  } from 'vue';
+import { getCategory } from '@/api/category';
+onMounted(() => {
+  getCategory();
+});
 </script>

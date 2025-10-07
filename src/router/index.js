@@ -32,16 +32,6 @@ const routes = [
     path: '/reset-password',
     name: 'reset-password',
     component: () => import('@/views/auth/reset-password.vue'),
-    beforeEnter: (to, from, next) => {
-      const code = store.getters.code;
-      console.log(code);
-      if (code) {
-        next();
-      }
-      else {
-        next({ name: 'home' });
-      }
-    }
   }
 ]
 
@@ -50,14 +40,5 @@ const router = createRouter({
   routes
 })
 
-router.beforeEach((to, from, next) => {
-  const user = JSON.parse(localStorage.getItem('user'))
-  const isLoggedIn = !!user?.MANGUOIDUNG
-  if (to.meta.requiresAuth && !isLoggedIn) {
-    ElMessage.error('Bạn cần đăng nhập')
-    next({ name: 'login' })
-  } else {
-    next()
-  }
-})
+
 export default router

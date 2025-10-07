@@ -1,4 +1,4 @@
-import { login } from '@/api/auth'
+import { login, refreshToken } from '@/api/auth'
 import router from '@/router'
 
 const state = {
@@ -25,9 +25,9 @@ const actions = {
         return new Promise((resolve, reject) => {
             login(userInfo)
                 .then((resData) => {
-                    commit('SET_NAME', resData.user.TENNGUOIDUNG);
-                    commit('SET_ID', resData.user.MANGUOIDUNG);
-                    localStorage.setItem('user', JSON.stringify(resData.user));
+                    if(resData.access_token){
+                        localStorage.setItem('token', resData.access_token)
+                    }
                     router.push({ name: 'home' });                                    
                     resolve();
                 })
@@ -36,6 +36,23 @@ const actions = {
                 });
         });
     },
+
+    refreshToken({ commit }, userInfo) {
+        return new Promise((resolve, reject) => {
+            refreshToken(userInfo)
+                .then((resData) => {
+                    if(resData.access_token){
+                        localStorage.setItem('token', resData.access_token)
+                    }
+                    resolve();
+                })
+                .catch((error) => {
+                    router.push({ name: 'login' });                                    
+                    reject(error);
+                });
+        });
+    },
+
 
 }
 
