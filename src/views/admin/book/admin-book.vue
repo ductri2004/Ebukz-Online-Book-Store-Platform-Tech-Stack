@@ -47,10 +47,11 @@ const handleCurrentChange = (newPage) => {
 };
 
 // Khi thay đổi số bản ghi mỗi trang
-const handleSizeChange = (newSize) => {
+const handleSizeChange = (newSize) => {    
   perPage.value = newSize;
-  currentPage.value = 1; // reset về trang đầu
-  fetchBooks();
+  currentPage.value = 1;
+  getList();
+
 };
 
 

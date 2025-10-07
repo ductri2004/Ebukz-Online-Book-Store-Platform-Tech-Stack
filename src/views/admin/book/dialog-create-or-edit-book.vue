@@ -2,9 +2,6 @@
     <el-drawer :title="form.MASACH ? 'Chỉnh sửa sách' : 'Thêm mới sách'" direction="rtl" v-model="dialogVisible"
         width="50%">
         <el-form :model="form" label-width="auto" class="mt-4" :rules="formRules" ref="formRef">
-            <el-form-item label="Mã sách">
-                <el-input v-model="form.MASACH" :disabled="!!form.MASACH"></el-input>
-            </el-form-item>
             <el-form-item label="Tên sách">
                 <el-input v-model="form.TENSACH"></el-input>
             </el-form-item>
@@ -18,8 +15,16 @@
                     <el-option label="Hết hàng" value="0"></el-option>
                 </el-select>
             </el-form-item>
+            <el-form-item label="Danh mục">
+                <el-select v-model="form.MADANHMUC" placeholder="Chọn danh mục">
+                    <el-option v-for="category in categorys" :key="category.MADANHMUC" :label="category.TENDANHMUC" :value="category.MADANHMUC"></el-option>
+                </el-select>
+            </el-form-item>
             <el-form-item label="Số lượng">
                 <el-input v-model.number="form.SOLUONG" type="number" min="0"></el-input>
+            </el-form-item>
+            <el-form-item label="Mô tả">
+                <el-input v-model="form.MOTA" type="textarea" :rows="3"></el-input>
             </el-form-item>
         </el-form>
         <template #footer class="dialog-footer">
@@ -33,23 +38,24 @@
 <script setup>
 import { ref, defineExpose, defineEmits } from 'vue';
 import { insertOrUpdateBook, deleteBook } from '@/api/book';
+import { getCategory } from '@/api/category';
 import { ElMessage } from 'element-plus';
 const dialogVisible = ref(false);
 const formDefault = {
     MASACH: '',
     TENSACH: '',
+    MADANHMUC: '',
     GIATIEN: 0,
     TRANGTHAI: '',
-    SOLUONG: 0
+    SOLUONG: 0,
+    MOTA: ''
 };
 const formRef = ref(null);
 const form = ref({ ...formDefault });
 const emit = defineEmits(['onSuccess']);
 const formLoading = ref(false);
+const categorys = ref([]);
 const formRules = {
-    MASACH: [
-        { required: true, message: 'Vui lòng nhập mã sách', trigger: 'blur' },
-    ],
     TENSACH: [
         { required: true, message: 'Vui lòng nhập tên sách', trigger: 'blur' },
     ],
@@ -72,7 +78,9 @@ const showDialog = (book) => {
     if (book) {
         form.value = { ...book };
     }
-    console.log(book);
+    getCategory().then(res => {
+        categorys.value = res.categories;
+    });
 
     dialogVisible.value = true;
 };
