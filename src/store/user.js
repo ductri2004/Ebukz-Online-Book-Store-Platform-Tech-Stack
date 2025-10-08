@@ -26,6 +26,7 @@ const actions = {
             login(userInfo)
                 .then((resData) => {
                     if(resData.access_token){
+                        localStorage.setItem('user', JSON.stringify(resData.user))
                         localStorage.setItem('token', resData.access_token)
                     }
                     router.push({ name: 'home' });                                    
@@ -42,6 +43,7 @@ const actions = {
             refreshToken(userInfo)
                 .then((resData) => {
                     if(resData.access_token){
+                        localStorage.setItem('user', JSON.stringify(resData.user))
                         localStorage.setItem('token', resData.access_token)
                     }
                     resolve();
