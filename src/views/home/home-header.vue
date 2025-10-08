@@ -310,52 +310,41 @@
                 </div>
               </div>
               <div class="col-auto d-xl-block d-none">
-                <div class="header-cart">
-                  <a href="cart.html" class="vs-icon has-badge"><i class="fa-solid fa-basket-shopping"></i><span
-                      class="badge">0</span></a>
-                  <div class="woocommerce widget_shopping_cart">
+                <div class="header-cart" @mouseenter="showPreview" @mouseleave="hidePreview">
+                  <a href="#" class="vs-icon has-badge" @click.prevent="goToCart"><i class="fa-solid fa-basket-shopping"></i><span
+                      class="badge">{{ cartCount }}</span></a>
+                  <div class="woocommerce widget_shopping_cart" v-if="showCartPreview">
                     <div class="widget_shopping_cart_content">
                       <ul class="cart_list">
-                        <li class="mini_cart_item">
+                        <li v-for="(item, idx) in cartPreview" :key="item.masach || idx" class="mini_cart_item">
                           <a href="#" class="remove"><i class="far fa-times"></i></a>
-                          <a href="shop-details.html" class="img"><img src="@/assets/img/cart/cat-img-1.jpg"
-                              alt="Cart Image"></a>
-                          <a href="shop-details.html" class="product-title">Smart Watch</a>
-                          <span class="amount">$99.00</span>
+                          <a href="#" class="img"><img :src="getImage(item.anhsach)" alt="Cart Image"></a>
+                          <a href="#" class="product-title">{{ item.tensach }}</a>
+                          <span class="amount">{{ formatPrice(item.gia) }}</span>
                           <div class="quantity">
-                            <button class="quantity-minus qut-btn"><i class="far fa-minus"></i></button>
-                            <input type="number" class="qty-input" value="1" min="1" max="99">
-                            <button class="quantity-plus qut-btn"><i class="far fa-plus"></i></button>
-                          </div>
-                          <div class="subtotal">
-                            <span>Subtotal:</span>
-                            <span class="amount">$99.00</span>
+                            <input type="number" class="qty-input" :value="item.soluong" readonly>
                           </div>
                         </li>
-                        <li class="mini_cart_item">
-                          <a href="#" class="remove"><i class="far fa-times"></i></a>
-                          <a href="shop-details.html" class="img"><img src="@/assets/img/cart/cat-img-2.jpg"
-                              alt="Cart Image"></a>
-                          <a href="shop-details.html" class="product-title">Boss Chair</a>
-                          <span class="amount">$80.00</span>
-                          <div class="quantity">
-                            <button class="quantity-minus qut-btn"><i class="far fa-minus"></i></button>
-                            <input type="number" class="qty-input" value="2" min="1" max="99">
-                            <button class="quantity-plus qut-btn"><i class="far fa-plus"></i></button>
-                          </div>
-                          <div class="subtotal">
-                            <span>Subtotal:</span>
-                            <span class="amount">$160.00</span>
-                          </div>
-                        </li>
+                        <li v-if="cartPreview.length === 0" class="mini_cart_item"><p class="text-center">Giỏ hàng trống</p></li>
                       </ul>
                       <p class="total">
                         <strong>Subtotal:</strong>
-                        <span class="amount">$259.00</span>
+                        <span class="amount">
+                          <span v-if="appliedDiscountDetail" style="text-decoration:line-through;color:#999;margin-right:8px">{{ formatPrice(subtotal) }}</span>
+                          <span v-else>{{ formatPrice(subtotal) }}</span>
+                        </span>
+                      </p>
+                      <p v-if="appliedDiscountDetail" class="total" style="margin-top:6px">
+                        <strong>Giảm:</strong>
+                        <span class="amount">-{{ formatPrice(appliedDiscountDetail.amount || (appliedDiscountDetail.meta?.GIA_TRI || 0)) }}</span>
+                      </p>
+                      <p v-if="appliedDiscountDetail" class="total" style="margin-top:6px">
+                        <strong>Tổng:</strong>
+                        <span class="amount">{{ formatPrice(Math.max(0, subtotal - (appliedDiscountDetail.amount || 0))) }}</span>
                       </p>
                       <p class="buttons">
-                        <a href="cart.html" class="vs-btn">View cart</a>
-                        <a href="checkout.html" class="vs-btn checkout">Checkout</a>
+                        <a href="#" class="vs-btn" @click.prevent="goToCart">View cart</a>
+                        <a href="/checkout.html" class="vs-btn checkout">Checkout</a>
                       </p>
                     </div>
                   </div>
@@ -368,3 +357,101 @@
     </div>
   </header>
 </template>
+
+<script setup>
+import { ref, computed, onMounted, onUnmounted } from 'vue'
+import { useRouter } from 'vue-router'
+import { getCart, getCartDiscount, getCartDiscountDetail } from '@/api/cart'
+import { on as onEvent, off as offEvent } from '@/utils/eventBus'
+
+const router = useRouter()
+const cartPreview = ref([])
+// simple reactive signal to force recompute when cart changes
+const cartSignal = ref(0)
+const showCartPreview = ref(false)
+const appliedDiscount = ref('')
+const appliedDiscountDetail = ref(null)
+
+function refreshPreview() {
+  try {
+    const c = getCart() || []
+    cartPreview.value = c.slice(0, 3)
+    appliedDiscount.value = getCartDiscount() || ''
+    appliedDiscountDetail.value = getCartDiscountDetail()
+  } catch (e) {
+    cartPreview.value = []
+  }
+}
+
+function showPreview() {
+  refreshPreview()
+  showCartPreview.value = true
+}
+
+function hidePreview() {
+  showCartPreview.value = false
+}
+
+function goToCart() {
+  router.push({ path: '/cart' })
+}
+
+// (refreshPreview already declared above)
+
+const cartCount = computed(() => {
+  // depend on cartSignal so this computed re-evaluates when we bump the signal
+  void cartSignal.value
+  try {
+    const c = getCart() || []
+    return c.reduce((sum, it) => sum + (Number(it.soluong) || 0), 0)
+  } catch (e) {
+    return 0
+  }
+})
+
+const subtotal = computed(() => {
+  void cartSignal.value
+  try {
+    const c = getCart() || []
+    return c.reduce((sum, it) => sum + (Number(it.gia || 0) * (Number(it.soluong) || 0)), 0)
+  } catch (e) {
+    return 0
+  }
+})
+
+// listen for global cart changes so header stays in sync
+function onCartChanged() {
+  // refresh preview and bump signal so computed values update
+  refreshPreview()
+  cartSignal.value = (cartSignal.value || 0) + 1
+}
+
+onMounted(() => {
+  // init preview
+  refreshPreview()
+  // subscribe to cart-changed events via event bus
+  try { onEvent('cart-changed', onCartChanged) } catch (e) {}
+})
+
+onUnmounted(() => {
+  try { offEvent('cart-changed', onCartChanged) } catch (e) {}
+})
+
+function formatPrice(v) {
+  const n = Number(v || 0)
+  return n.toLocaleString('en-US', { style: 'currency', currency: 'USD' })
+}
+
+function getImage(filename) {
+  if (!filename) return require('@/assets/img/cart/cat-img-1.jpg')
+  // if API returns a full URL (starts with http) use it directly
+  try {
+    const s = String(filename || '')
+    if (/^https?:\/\//i.test(s)) return s
+    // otherwise treat as uploaded filename
+    return `/uploads/book/${s.replace(/^\/+/, '')}`
+  } catch (e) {
+    return require('@/assets/img/cart/cat-img-1.jpg')
+  }
+}
+</script>

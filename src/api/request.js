@@ -6,9 +6,23 @@ const request = axios.create({
   timeout: 20000, 
   headers: {
     'Content-Type': 'application/json',
-    'Authorization': `Bearer ${localStorage.getItem('token') || ''}`
+    // Do not hardcode Authorization here because token may be set after app start.
+    // We'll attach the token dynamically in a request interceptor below.
   }
 })
+
+// Attach token dynamically before each request so changes to localStorage are respected
+request.interceptors.request.use(
+  config => {
+    const token = localStorage.getItem('token')
+    if (token) {
+      config.headers = config.headers || {}
+      config.headers.Authorization = `Bearer ${token}`
+    }
+    return config
+  },
+  error => Promise.reject(error)
+)
 
 request.interceptors.response.use(
   response => {

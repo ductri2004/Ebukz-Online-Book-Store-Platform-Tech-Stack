@@ -32,6 +32,13 @@ const routes = [
     name: 'reset-password',
     component: () => import('@/views/auth/reset-password.vue'),
   },
+
+  // 💥 Thêm route giỏ hàng tại đây
+  {
+    path: '/cart',
+    name: 'cart',
+    component: () => import('@/views/cart/cart.vue')
+  },
   {
     path: '/admin',
     name: 'admin',
@@ -77,6 +84,4 @@ router.beforeEach((to, from, next) => {
     next();
   }
 })
-
-
 export default router
