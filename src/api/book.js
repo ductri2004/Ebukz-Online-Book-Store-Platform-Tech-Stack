@@ -21,5 +21,3 @@ export function deleteBook(id) {
         method: 'delete',
     })
 }
-
-export default { listBook, insertOrUpdateBook, deleteBook }
