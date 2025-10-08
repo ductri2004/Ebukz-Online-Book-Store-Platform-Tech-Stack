@@ -184,12 +184,33 @@ async function saveOrderAndClear() {
     }
   // include discount code if present (backend will validate and apply)
     if (discountCode.value) {
-      payload.MA_GIAM_GIA = discountCode.value
-      // also send ma_code (lowercase) which OrderController expects
-      payload.ma_code = discountCode.value
+      // If user entered a code but we don't have a validated discountDetail, try validating now
+      if (!discountDetail.value) {
+        try {
+          await applyDiscount()
+        } catch (e) {
+          // applyDiscount already sets discountMessage; continue to prompt below
+        }
+      }
+
+      if (!discountDetail.value) {
+        // validation failed or couldn't be applied — ask user whether to continue without the code
+        const cont = confirm('Mã giảm giá không hợp lệ hoặc chưa được áp dụng. Tiếp tục thanh toán mà không dùng mã?')
+        if (!cont) {
+          // user chose to cancel; abort order save so they can fix the code
+          return
+        }
+        // user wants to continue without code: clear local discount info
+        try { setCartDiscount('') } catch (e) {}
+        try { clearCartDiscountDetail() } catch (e) {}
+      } else {
+        // validated: include the discount fields
+        payload.MA_GIAM_GIA = discountCode.value
+        payload.ma_code = discountCode.value
+      }
     }
 
-  const res = await createOrder(payload)
+    const res = await createOrder(payload)
 
     // `createOrder` uses the request wrapper which returns `response.data` directly
     if (res?.success) {
@@ -202,8 +223,10 @@ async function saveOrderAndClear() {
   try { if (typeof emitEvent === 'function') emitEvent('books-changed') } catch (e) {}
       showQr.value = false
     } else {
-      console.error('API trả về lỗi', res?.data)
-      alert('Có lỗi khi lưu đơn hàng')
+      console.error('API trả về lỗi', res)
+      // If backend returns message about invalid discount, show it; otherwise generic
+      const msg = res?.message || res?.data?.message || 'Có lỗi khi lưu đơn hàng'
+      alert(msg)
     }
   } catch (e) {
     console.error(e)
