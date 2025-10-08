@@ -49,11 +49,11 @@
         <h2 class="sec-title title-anime__title">Trending On Ebukz</h2>
       </div>
       <div class="row g-4">
-  <div
-    class="col-xl-2 col-md-4 col-sm-6"
-    v-for="book in books.slice(0, 6)"
-    :key="book.MASACH"
-  >
+      <div
+        class="col-xl-2 col-md-4 col-sm-6"
+        v-for="book in books"
+        :key="book.MASACH"
+      >
     <div class="product-style1">
       <div class="product-img">
   <img :src="getImage(book.URLSACH ?? book.ANHSACH)" :alt="book.TENSACH" />
@@ -1352,7 +1352,7 @@
 <script setup>
 import { ref, onMounted, onUnmounted } from "vue";
 import { useRouter } from "vue-router";
-import { getBooks } from "@/api/book";
+import { listBook } from "@/api/book";
 import { addToCart } from "@/api/cart";
 import { getCategory } from "@/api/category";
 import { getCart } from "@/api/cart";
@@ -1366,7 +1366,13 @@ const showCartPreview = ref(false);
 // Khi load trang -> gọi API
 onMounted(async () => {
   getCategory(); // nếu bạn cần categories
-  books.value = await getBooks();
+  // fetch 5 trending books
+  try {
+    const res = await listBook({ per_page: 5, page: 1 })
+    books.value = res?.data ?? res ?? []
+  } catch (e) {
+    books.value = []
+  }
   // init preview
   cartPreview.value = getCart();
 
@@ -1377,7 +1383,8 @@ onMounted(async () => {
     }
     const onBooksChanged = async () => {
       try {
-        books.value = await getBooks()
+        const r = await listBook({ per_page: 5, page: 1 })
+        books.value = r?.data ?? r ?? []
       } catch (e) {
         // ignore
       }

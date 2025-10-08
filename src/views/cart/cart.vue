@@ -174,8 +174,28 @@ function checkout() {
 
 async function saveOrderAndClear() {
   try {
+    // determine current user id from localStorage (login stores 'user')
+    let currentUserId = null
+    try {
+      const u = localStorage.getItem('user')
+      if (u) {
+        const parsed = JSON.parse(u)
+        // try several possible property names used across API/backends
+        currentUserId = parsed?.id ?? parsed?.ID ?? parsed?.MANGUOIDUNG ?? parsed?.manguoidung ?? parsed?.MA_NGUOI_DUNG ?? null
+      }
+    } catch (e) {
+      currentUserId = null
+    }
+
+    if (!currentUserId) {
+      // if no logged-in user, ask to login
+      alert('Vui lòng đăng nhập trước khi lưu đơn hàng')
+      showQr.value = false
+      return
+    }
+
     const payload = {
-      manguoidung: 2, // TODO: lấy từ auth nếu có
+      manguoidung: currentUserId,
       items: cart.value.map(i => ({
         masach: i.masach,
         gia: i.gia,
@@ -184,33 +204,12 @@ async function saveOrderAndClear() {
     }
   // include discount code if present (backend will validate and apply)
     if (discountCode.value) {
-      // If user entered a code but we don't have a validated discountDetail, try validating now
-      if (!discountDetail.value) {
-        try {
-          await applyDiscount()
-        } catch (e) {
-          // applyDiscount already sets discountMessage; continue to prompt below
-        }
-      }
-
-      if (!discountDetail.value) {
-        // validation failed or couldn't be applied — ask user whether to continue without the code
-        const cont = confirm('Mã giảm giá không hợp lệ hoặc chưa được áp dụng. Tiếp tục thanh toán mà không dùng mã?')
-        if (!cont) {
-          // user chose to cancel; abort order save so they can fix the code
-          return
-        }
-        // user wants to continue without code: clear local discount info
-        try { setCartDiscount('') } catch (e) {}
-        try { clearCartDiscountDetail() } catch (e) {}
-      } else {
-        // validated: include the discount fields
-        payload.MA_GIAM_GIA = discountCode.value
-        payload.ma_code = discountCode.value
-      }
+      payload.MA_GIAM_GIA = discountCode.value
+      // also send ma_code (lowercase) which OrderController expects
+      payload.ma_code = discountCode.value
     }
 
-    const res = await createOrder(payload)
+  const res = await createOrder(payload)
 
     // `createOrder` uses the request wrapper which returns `response.data` directly
     if (res?.success) {
@@ -223,10 +222,8 @@ async function saveOrderAndClear() {
   try { if (typeof emitEvent === 'function') emitEvent('books-changed') } catch (e) {}
       showQr.value = false
     } else {
-      console.error('API trả về lỗi', res)
-      // If backend returns message about invalid discount, show it; otherwise generic
-      const msg = res?.message || res?.data?.message || 'Có lỗi khi lưu đơn hàng'
-      alert(msg)
+      console.error('API trả về lỗi', res?.data)
+      alert('Có lỗi khi lưu đơn hàng')
     }
   } catch (e) {
     console.error(e)
