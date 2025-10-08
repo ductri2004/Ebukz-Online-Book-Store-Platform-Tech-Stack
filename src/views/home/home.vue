@@ -1352,7 +1352,7 @@
 <script setup>
 import { ref, onMounted, onUnmounted } from "vue";
 import { useRouter } from "vue-router";
-import { getBooks } from "@/api/request";
+import { getBooks } from "@/api/book";
 import { addToCart } from "@/api/cart";
 import { getCategory } from "@/api/category";
 import { getCart } from "@/api/cart";
