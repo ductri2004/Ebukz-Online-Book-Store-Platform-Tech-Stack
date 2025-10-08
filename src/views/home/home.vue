@@ -56,7 +56,7 @@
   >
     <div class="product-style1">
       <div class="product-img">
-        <img :src="getImage(book.ANHSACH)" :alt="book.TENSACH" />
+  <img :src="getImage(book.URLSACH ?? book.ANHSACH)" :alt="book.TENSACH" />
         <div class="product-btns">
           <button class="icon-btn cart" @click="handleAddToCart(book)">
             <i class="fa-solid fa-basket-shopping"></i>
@@ -1350,12 +1350,13 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from "vue";
+import { ref, onMounted, onUnmounted } from "vue";
 import { useRouter } from "vue-router";
 import { getBooks } from "@/api/request";
 import { addToCart } from "@/api/cart";
 import { getCategory } from "@/api/category";
 import { getCart } from "@/api/cart";
+import { on as onEvent, off as offEvent } from '@/utils/eventBus'
 
 const books = ref([]);
 const router = useRouter();
@@ -1369,39 +1370,35 @@ onMounted(async () => {
   // init preview
   cartPreview.value = getCart();
 
-  // register cart changed listener while this component is mounted
-  if (typeof window !== 'undefined' && window.addEventListener) {
+  // register cart/books changed listeners via event bus
+  if (typeof window !== 'undefined') {
     const onCartChanged = () => {
       cartPreview.value = getCart()
     }
-    window.addEventListener('cart-changed', onCartChanged)
+    const onBooksChanged = async () => {
+      try {
+        books.value = await getBooks()
+      } catch (e) {
+        // ignore
+      }
+    }
+    try { onEvent('cart-changed', onCartChanged) } catch (e) {}
+    try { onEvent('books-changed', onBooksChanged) } catch (e) {}
+
     // cleanup when module is disposed (HMR) or when component unmounts
     if (import.meta && import.meta.hot && import.meta.hot.dispose) {
-      import.meta.hot.dispose(() => window.removeEventListener('cart-changed', onCartChanged))
+      import.meta.hot.dispose(() => {
+        try { offEvent('cart-changed', onCartChanged) } catch (e) {}
+        try { offEvent('books-changed', onBooksChanged) } catch (e) {}
+      })
     }
-    // also remove on unmount
-    try {
-      // onUnmounted is available but script setup already uses onMounted; import via top
-      // to avoid changing import list above, use window event removal via return from onMounted is not allowed
-      // so attach a simple unlistener to run on module disposal—this is adequate for development/HMR
-    } catch (e) {
-      // ignore
-    }
+    onUnmounted(() => {
+      try { offEvent('cart-changed', onCartChanged) } catch (e) {}
+      try { offEvent('books-changed', onBooksChanged) } catch (e) {}
+    })
   }
 });
 
-// Test thêm giỏ hàng thủ công (sử dụng trường `gia` để khớp với `cart.vue`)
-const testBook = {
-  masach: 1,
-  tensach: "Sách Laravel cơ bản",
-  gia: 120000,
-  anhsach: "laravel.jpg",
-  soluong: 1,
-};
-function testAdd() {
-  const newCart = addToCart(testBook);
-  console.log("🛒 Giỏ hàng hiện tại:", newCart);
-}
 
 function refreshCartPreview() {
   cartPreview.value = getCart().slice(0, 3);
@@ -1420,19 +1417,20 @@ function goToCart() {
 
 // Thêm sản phẩm vào giỏ từ API
 function handleAddToCart(book) {
+  // pass API-shaped object (uppercase keys) — addToCart expects API fields like MASACH, URLSACH
   addToCart({
-    masach: book.MASACH,
-    tensach: book.TENSACH,
-    gia: book.GIATIEN, // use `gia` so cart.vue can read item.gia
-    anhsach: book.ANHSACH,
-    soluong: 1,
+    MASACH: book.MASACH,
+    TENSACH: book.TENSACH,
+    GIATIEN: book.GIATIEN,
+    URLSACH: book.URLSACH ?? book.ANHSACH,
+    SOLUONG: 1,
   });
   alert(`🛒 Đã thêm "${book.TENSACH}" vào giỏ hàng!`);
 }
 
 // Xử lý ảnh + format giá
 function getImage(filename) {
-  return `/uploads/book/${filename}`;
+  return `${filename}`;
 }
 function formatPrice(price) {
   return Number(price).toLocaleString("vi-VN") + "₫";

@@ -31,9 +31,24 @@
 
         <aside class="summary">
           <h2>Đơn hàng</h2>
+          <div class="discount-row">
+            <label for="discount">Mã giảm giá</label>
+            <div style="display:flex; gap:8px; margin-top:6px;">
+              <input id="discount" v-model="discountCode" placeholder="Nhập mã giảm giá" />
+              <button class="btn-apply" @click="applyDiscount">Áp dụng</button>
+            </div>
+            <p v-if="discountMessage" style="color:#b33;margin-top:6px">{{ discountMessage }}</p>
+          </div>
           <div class="summary-row">
             <span>Subtotal</span>
-            <span>{{ formatPrice(subtotal) }}</span>
+            <span>
+              <span v-if="discountDetail" style="text-decoration:line-through;color:#999;margin-right:8px">{{ formatPrice(subtotal) }}</span>
+              <span v-else>{{ formatPrice(subtotal) }}</span>
+            </span>
+          </div>
+          <div v-if="discountDetail" class="summary-row">
+            <span>Giảm ({{ discountDetail?.code }})</span>
+            <span>-{{ formatPrice(discountAmount) }}</span>
           </div>
           <div class="summary-row total">
             <strong>Tổng</strong>
@@ -53,7 +68,6 @@
     <div class="qr-backdrop" @click="showQr=false"></div>
     <div class="qr-box">
       <h3>Thanh toán bằng VietQR</h3>
-      <p>Mã đơn hàng: <strong>{{ currentOrderCode }}</strong></p>
       <img :src="qrUrl" alt="VietQR" class="qr-image" />
       <p class="note">Quét QR bằng ứng dụng ngân hàng để hoàn tất thanh toán.</p>
       <div class="qr-actions">
@@ -67,22 +81,35 @@
 <script setup>
 import { ref, computed, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
-import { getCart, saveCart } from '@/api/cart'
+import { getCart, saveCart, getCartDiscount, setCartDiscount, clearCartDiscount, getCartDiscountDetail, setCartDiscountDetail, clearCartDiscountDetail } from '@/api/cart'
 import axios from 'axios'
+import { createOrder } from '@/api/order'
+import { emit as emitEvent } from '@/utils/eventBus'
+import request from '@/api/request'
 
 const router = useRouter()
 const cart = ref([])
 const qrUrl = ref('')
 const showQr = ref(false)
-const currentOrderCode = ref('')
+const discountCode = ref('')
+const discountMessage = ref('')
+const discountDetail = ref(null)
 
 onMounted(() => {
   cart.value = getCart()
+  discountCode.value = getCartDiscount()
+  discountDetail.value = getCartDiscountDetail()
 })
 
 function getImage(filename) {
   if (!filename) return '/assets/img/cart/cat-img-1.jpg'
-  return `/uploads/book/${filename}`
+  try {
+    const s = String(filename || '')
+    if (/^https?:\/\//i.test(s)) return s
+    return `/uploads/book/${s.replace(/^\/+/, '')}`
+  } catch (e) {
+    return '/assets/img/cart/cat-img-1.jpg'
+  }
 }
 
 function formatPrice(v) {
@@ -91,7 +118,11 @@ function formatPrice(v) {
 }
 
 const subtotal = computed(() => cart.value.reduce((s, it) => s + Number(it.gia || 0) * Number(it.soluong || 0), 0))
-const total = computed(() => subtotal.value)
+const discountAmount = computed(() => {
+  const d = discountDetail.value
+  return d && Number(d.amount) ? Number(d.amount) : 0
+})
+const total = computed(() => Math.max(0, subtotal.value - discountAmount.value))
 
 function saveAndEmit() {
   saveCart(cart.value)
@@ -105,8 +136,10 @@ function removeItem(masach) {
 function clearCart() {
   cart.value = []
   try { localStorage.removeItem('cart') } catch (e) {}
+  try { clearCartDiscount() } catch (e) {}
+  try { clearCartDiscountDetail() } catch (e) {}
   // emit a cart-changed event so header updates
-  try { window.dispatchEvent(new CustomEvent('cart-changed')) } catch (e) {}
+  try { if (typeof emitEvent === 'function') emitEvent('cart-changed') } catch (e) {}
 }
 
 function increase(item) {
@@ -130,15 +163,12 @@ function checkout() {
     alert('Giỏ hàng trống')
     return
   }
-  // create a simple order code
-  const orderCode = `DH${Date.now().toString().slice(-6)}`
-  // build vietqr image url
-  const amount = subtotal.value
-  // encode addInfo: 'thanh toan don hang {orderCode}'
-  const addInfo = encodeURIComponent(`thanh toan don hang ${orderCode}`)
+  // build vietqr image url (server will create order id)
+  const amount = total.value
+  // encode addInfo: 'thanh toan don hang' (no client-side order code)
+  const addInfo = encodeURIComponent(`thanh toan don hang`)
   const url = `https://img.vietqr.io/image/vietcombank-KaiiKaii-print.png?amount=${amount}&addInfo=${addInfo}&accountName=${encodeURIComponent('Dang Quoc Khang')}`
   qrUrl.value = url
-  currentOrderCode.value = orderCode
   showQr.value = true
 }
 
@@ -152,13 +182,24 @@ async function saveOrderAndClear() {
         soluong: i.soluong
       }))
     }
+  // include discount code if present (backend will validate and apply)
+    if (discountCode.value) {
+      payload.MA_GIAM_GIA = discountCode.value
+      // also send ma_code (lowercase) which OrderController expects
+      payload.ma_code = discountCode.value
+    }
 
-    const res = await axios.post('http://127.0.0.1:8000/api/order', payload)
+  const res = await createOrder(payload)
 
-    if (res?.data?.success) {
-      const madonhang = res.data.madonhang || currentOrderCode.value
-      alert(`Đã lưu đơn hàng ${madonhang}`)
-      clearCart()
+    // `createOrder` uses the request wrapper which returns `response.data` directly
+    if (res?.success) {
+      const madonhang = res.madonhang
+      alert(madonhang ? `Đã lưu đơn hàng ${madonhang}` : 'Đã lưu đơn hàng')
+      // clear local cart and notify other parts of the app to refresh (books stock changed)
+  clearCart()
+  try { setCartDiscount('') } catch (e) {}
+  try { clearCartDiscountDetail() } catch (e) {}
+  try { if (typeof emitEvent === 'function') emitEvent('books-changed') } catch (e) {}
       showQr.value = false
     } else {
       console.error('API trả về lỗi', res?.data)
@@ -167,6 +208,34 @@ async function saveOrderAndClear() {
   } catch (e) {
     console.error(e)
     alert('Có lỗi khi lưu đơn hàng')
+  }
+}
+
+async function applyDiscount() {
+  // Validate discount by fetching discounts list and applying rules client-side
+  const code = String(discountCode.value || '').trim()
+  if (!code) {
+    discountMessage.value = 'Vui lòng nhập mã giảm giá'
+    return
+  }
+  discountMessage.value = 'Đang kiểm tra mã...'
+  try {
+    // call backend validate endpoint which returns exact discount amount and code info
+    const res = await request({ url: '/discounts/validate', method: 'post', data: { ma_code: code, tongtien: subtotal.value } })
+    // response from DiscountController::validateCode: { success: true, discount, code }
+    if (!res || !res.success) {
+      discountMessage.value = res?.message || 'Mã giảm giá không hợp lệ'
+      return
+    }
+    const amount = Number(res.discount || 0)
+    const detail = { code, amount, meta: res.code || null }
+    setCartDiscount(code)
+    setCartDiscountDetail(detail)
+    discountDetail.value = detail
+    discountMessage.value = `Đã áp dụng mã ${code}`
+  } catch (e) {
+    console.error(e)
+    discountMessage.value = e?.response?.data?.message || 'Lỗi khi kiểm tra mã'
   }
 }
 </script>

@@ -329,7 +329,18 @@
                       </ul>
                       <p class="total">
                         <strong>Subtotal:</strong>
-                        <span class="amount">{{ formatPrice(subtotal) }}</span>
+                        <span class="amount">
+                          <span v-if="appliedDiscountDetail" style="text-decoration:line-through;color:#999;margin-right:8px">{{ formatPrice(subtotal) }}</span>
+                          <span v-else>{{ formatPrice(subtotal) }}</span>
+                        </span>
+                      </p>
+                      <p v-if="appliedDiscountDetail" class="total" style="margin-top:6px">
+                        <strong>Giảm:</strong>
+                        <span class="amount">-{{ formatPrice(appliedDiscountDetail.amount || (appliedDiscountDetail.meta?.GIA_TRI || 0)) }}</span>
+                      </p>
+                      <p v-if="appliedDiscountDetail" class="total" style="margin-top:6px">
+                        <strong>Tổng:</strong>
+                        <span class="amount">{{ formatPrice(Math.max(0, subtotal - (appliedDiscountDetail.amount || 0))) }}</span>
                       </p>
                       <p class="buttons">
                         <a href="#" class="vs-btn" @click.prevent="goToCart">View cart</a>
@@ -350,18 +361,23 @@
 <script setup>
 import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { useRouter } from 'vue-router'
-import { getCart } from '@/api/cart'
+import { getCart, getCartDiscount, getCartDiscountDetail } from '@/api/cart'
+import { on as onEvent, off as offEvent } from '@/utils/eventBus'
 
 const router = useRouter()
 const cartPreview = ref([])
 // simple reactive signal to force recompute when cart changes
 const cartSignal = ref(0)
 const showCartPreview = ref(false)
+const appliedDiscount = ref('')
+const appliedDiscountDetail = ref(null)
 
 function refreshPreview() {
   try {
     const c = getCart() || []
     cartPreview.value = c.slice(0, 3)
+    appliedDiscount.value = getCartDiscount() || ''
+    appliedDiscountDetail.value = getCartDiscountDetail()
   } catch (e) {
     cartPreview.value = []
   }
@@ -413,15 +429,12 @@ function onCartChanged() {
 onMounted(() => {
   // init preview
   refreshPreview()
-  if (typeof window !== 'undefined' && window.addEventListener) {
-    window.addEventListener('cart-changed', onCartChanged)
-  }
+  // subscribe to cart-changed events via event bus
+  try { onEvent('cart-changed', onCartChanged) } catch (e) {}
 })
 
 onUnmounted(() => {
-  if (typeof window !== 'undefined' && window.removeEventListener) {
-    window.removeEventListener('cart-changed', onCartChanged)
-  }
+  try { offEvent('cart-changed', onCartChanged) } catch (e) {}
 })
 
 function formatPrice(v) {
@@ -431,9 +444,12 @@ function formatPrice(v) {
 
 function getImage(filename) {
   if (!filename) return require('@/assets/img/cart/cat-img-1.jpg')
-  // keep path consistent with how images are referenced elsewhere
+  // if API returns a full URL (starts with http) use it directly
   try {
-    return `/public/uploads/book/${filename}`
+    const s = String(filename || '')
+    if (/^https?:\/\//i.test(s)) return s
+    // otherwise treat as uploaded filename
+    return `/uploads/book/${s.replace(/^\/+/, '')}`
   } catch (e) {
     return require('@/assets/img/cart/cat-img-1.jpg')
   }
