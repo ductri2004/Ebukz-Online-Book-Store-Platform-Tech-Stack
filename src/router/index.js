@@ -79,6 +79,12 @@ const routes = [
         component: () => import('@/views/admin/warehouse/admin-warehouse.vue'),
       }
     ]
+  },
+  {
+    path: '/orders',
+    name: 'orders',
+    component: () => import('@/views/orders/order_page.vue'),
+    meta: { requiresAuth: true } 
   }
 ]
 const router = createRouter({
