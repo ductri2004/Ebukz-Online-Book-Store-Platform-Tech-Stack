@@ -53,6 +53,12 @@ const routes = [
     ],
   },
   {
+    path: '/orders',
+    name: 'orders',
+    component: () => import('@/views/orders/order_page.vue'),
+    meta: { requiresAuth: true } // cần đăng nhập mới vào
+  },
+  {
     path: "/admin",
     name: "admin",
     meta: { requiresAdmin: true },
