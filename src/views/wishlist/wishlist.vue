@@ -71,7 +71,8 @@ onMounted(load)
 </script>
 
 <style scoped>
-.wishlist-page { padding: 24px 0 190px; }
+/* Increase top spacing so content isn't hidden under the fixed header */
+.wishlist-page { padding: 200px 0 190px; }
 .page-title { font-size: 24px; margin-bottom: 16px; }
 .empty { color:#666; }
 .btn { display:inline-block; padding:8px 12px; border-radius:6px; background:#d17057; color:#fff; text-decoration:none; border:none; cursor:pointer }

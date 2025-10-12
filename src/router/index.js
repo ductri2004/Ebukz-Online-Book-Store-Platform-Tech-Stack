@@ -8,15 +8,7 @@ const routes = [
   },
   {
     path: "/wishlist",
-    name: "wishlist",
-    component: () => import("@/views/home/home-layout.vue"),
-    children: [
-      {
-        path: "",
-        name: "wishlist-index",
-        component: () => import("@/views/home/wishlist.vue"),
-      },
-    ],
+    redirect: "/home/wishlist",
   },
   {
     path: "/home",
@@ -36,6 +28,11 @@ const routes = [
         path: "books",
         name: "books",
         component: () => import("@/views/book/book-list.vue"),
+      },
+      {
+        path: "wishlist",
+        name: "wishlist",
+        component: () => import("@/views/wishlist/wishlist.vue"),
       },
       
     ],
