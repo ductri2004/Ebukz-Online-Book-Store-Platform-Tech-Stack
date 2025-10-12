@@ -58,6 +58,9 @@
       <div class="product-img">
   <img :src="getImage(book.URLSACH ?? book.ANHSACH)" :alt="book.TENSACH" />
         <div class="product-btns">
+          <button class="icon-btn wishlist" :class="{ active: isWished(book.MASACH) }" @click="toggleWishlist(book)" :title="isWished(book.MASACH) ? 'Bỏ yêu thích' : 'Thêm yêu thích'">
+            <i :class="isWished(book.MASACH) ? 'fas fa-heart' : 'far fa-heart'"></i>
+          </button>
           <button class="icon-btn cart" @click="handleAddToCart(book)">
             <i class="fa-solid fa-basket-shopping"></i>
           </button>
@@ -70,7 +73,7 @@
       </div>
     </div>
   </div>
-</div>
+ </div>
 
     </div>
   </section> -->
@@ -497,6 +500,7 @@ import { listBook } from "@/api/book";
 import { addToCart } from "@/api/cart";
 import { getCategory } from "@/api/category";
 import { getCart } from "@/api/cart";
+import { toggleWishlist as toggleWishlistApi, getWishlistIds } from '@/api/wishlist'
 import { on as onEvent, off as offEvent } from '@/utils/eventBus'
 import BookList from '../book/book-list.vue'
 import Category from '../category/category.vue'
@@ -507,7 +511,21 @@ const router = useRouter();
 const cartPreview = ref([]);
 const showCartPreview = ref(false);
 const selectedCategoryId = ref(null);
+const wishlistIds = ref(getWishlistIds());
 
+// Wishlist helpers
+function isWished(id) {
+  try { return wishlistIds.value.has(id) } catch (e) { return false }
+}
+function toggleWishlist(book) {
+  toggleWishlistApi({
+    MASACH: book.MASACH,
+    TENSACH: book.TENSACH,
+    GIATIEN: book.GIATIEN,
+    URLSACH: book.URLSACH ?? book.ANHSACH,
+  })
+  wishlistIds.value = getWishlistIds()
+}
 // Xử lý khi chọn category - nhận MADANHMUC từ CategoryGrid
 function handleCategorySelected(categoryId) {
   console.log('Category selected in home, ID:', categoryId)
@@ -540,8 +558,10 @@ onMounted(async () => {
         // ignore
       }
     }
+    const onWishlistChanged = () => { try { wishlistIds.value = getWishlistIds() } catch (e) {} }
     try { onEvent('cart-changed', onCartChanged) } catch (e) {}
     try { onEvent('books-changed', onBooksChanged) } catch (e) {}
+    try { onEvent('wishlist-changed', onWishlistChanged) } catch (e) {}
 
     // cleanup when module is disposed (HMR) or when component unmounts
     if (import.meta && import.meta.hot && import.meta.hot.dispose) {
@@ -551,8 +571,9 @@ onMounted(async () => {
       })
     }
     onUnmounted(() => {
-      try { offEvent('cart-changed', onCartChanged) } catch (e) {}
-      try { offEvent('books-changed', onBooksChanged) } catch (e) {}
+        try { offEvent('cart-changed', onCartChanged) } catch (e) {}
+        try { offEvent('books-changed', onBooksChanged) } catch (e) {}
+        try { offEvent('wishlist-changed', onWishlistChanged) } catch (e) {}
     })
   }
 });

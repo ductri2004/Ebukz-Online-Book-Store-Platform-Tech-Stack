@@ -5,17 +5,17 @@
   <div class="vs-menu-wrapper">
     <div class="vs-menu-area text-center">
       <div class="mobile-logo">
-        <a href="index.html"><img src="@/assets/img/logo.svg" alt="ebukz" class="logo"></a>
+        <router-link to="/home"><img src="@/assets/img/logo.svg" alt="ebukz" class="logo"></router-link>
         <button class="vs-menu-toggle"><i class="fal fa-times"></i></button>
       </div>
       <div class="vs-mobile-menu">
         <ul>
           <li class="menu-item-has-children">
-            <a href="index.html">Home</a>
+            <router-link to="/home">Home</router-link>
             <ul class="sub-menu">
-              <li><a href="index.html">Home 1</a></li>
-              <li><a href="index-2.html">Home 2</a></li>
-              <li><a href="index-3.html">Home 3</a></li>
+              <li><router-link to="/home">Home 1</router-link></li>
+              <li><router-link to="/home">Home 2</router-link></li>
+              <li><router-link to="/home">Home 3</router-link></li>
             </ul>
           </li>
           <li class="menu-item-has-children">
@@ -38,7 +38,7 @@
             <ul class="mega-menu">
               <li><a href="shop.html">Page List 1</a>
                 <ul>
-                  <li><a href="index.html">Home 1</a></li>
+                  <li><router-link to="/home">Home 1</router-link></li>
                   <li><a href="index-2.html">Home 2</a></li>
                   <li><a href="index-3.html">Home 3</a></li>
                   <li><a href="about.html">About</a></li>
@@ -150,7 +150,7 @@
         <div class="row justify-content-sm-between justify-content-center align-items-center gx-sm-0">
           <div class="col-auto">
             <div class="header-logo">
-              <a href="index.html"><img src="@/assets/img/dark-logo.svg" alt="Ebukz" class="logo"></a>
+              <router-link to="/home"><img src="@/assets/img/dark-logo.svg" alt="Ebukz" class="logo"></router-link>
             </div>
           </div>
           <div class="col-auto">
@@ -175,7 +175,7 @@
                 </div>
               </form>
               <div class="header-buttons">
-                <a href="wishlist.html" class="vs-icon wishlist"><i class="fal fa-heart"></i></a>
+                <router-link to="/wishlist" class="vs-icon wishlist"><i class="fal fa-heart"></i></router-link>
                 <div class="header-info">
                   <div class="header-info_icon">
                     <i class="fas fa-phone"></i>
@@ -220,17 +220,17 @@
                     </div>
                   </div>
                   <div class="header-logo">
-                    <a href="index.html"><img src="@/assets/img/dark-logo.svg" alt="Ebukz" class="logo"></a>
+                    <router-link to="/home"><img src="@/assets/img/dark-logo.svg" alt="Ebukz" class="logo"></router-link>
                   </div>
                   <div class="menu-area">
                     <nav class="main-menu menu-style1 d-none d-lg-block">
                       <ul>
                         <li class="menu-item-has-children">
-                          <a href="index.html">Home</a>
+                          <router-link to="/home">Home</router-link>
                           <ul class="sub-menu">
-                            <li><a href="index.html">Home 1</a></li>
-                            <li><a href="index-2.html">Home 2</a></li>
-                            <li><a href="index-3.html">Home 3</a></li>
+                            <li><router-link to="/home">Home 1</router-link></li>
+                            <li><router-link to="/home">Home 2</router-link></li>
+                            <li><router-link to="/home">Home 3</router-link></li>
                           </ul>
                         </li>
                         <li class="menu-item-has-children">
@@ -253,7 +253,7 @@
                           <ul class="mega-menu">
                             <li><a href="shop.html">Page List 1</a>
                               <ul>
-                                <li><a href="index.html">Home 1</a></li>
+                                <li><router-link to="/home">Home 1</router-link></li>
                                 <li><a href="index-2.html">Home 2</a></li>
                                 <li><a href="index-3.html">Home 3</a></li>
                                 <li><a href="about.html">About</a></li>
@@ -310,19 +310,21 @@
                 </div>
               </div>
               <div class="col-auto d-xl-block d-none">
-                <div class="header-cart" @mouseenter="showPreview" @mouseleave="hidePreview">
+                <div class="header-cart" @mouseenter="showPreview" @mouseleave="scheduleHide">
                   <a href="#" class="vs-icon has-badge" @click.prevent="goToCart"><i class="fa-solid fa-basket-shopping"></i><span
                       class="badge">{{ cartCount }}</span></a>
-                  <div class="woocommerce widget_shopping_cart" v-if="showCartPreview">
+                  <div class="woocommerce widget_shopping_cart" v-if="showCartPreview" @mouseenter="cancelHide" @mouseleave="scheduleHide" @focusin="cancelHide" @focusout="scheduleHide">
                     <div class="widget_shopping_cart_content">
                       <ul class="cart_list">
                         <li v-for="(item, idx) in cartPreview" :key="item.masach || idx" class="mini_cart_item">
-                          <a href="#" class="remove"><i class="far fa-times"></i></a>
+                          <a href="#" class="remove" @click.prevent="onRemove(item)" aria-label="Remove from cart"><i class="far fa-times"></i></a>
                           <a href="#" class="img"><img :src="getImage(item.anhsach)" alt="Cart Image"></a>
                           <a href="#" class="product-title">{{ item.tensach }}</a>
                           <span class="amount">{{ formatPrice(item.gia) }}</span>
-                          <div class="quantity">
-                            <input type="number" class="qty-input" :value="item.soluong" readonly>
+                          <div class="quantity qty-control">
+                            <button class="qty-btn minus" aria-label="Giảm" @click.prevent="decQty(item)">-</button>
+                            <input type="number" class="qty-input" :value="item.soluong" min="0" @change="onQtyChange(item, $event.target.value)" />
+                            <button class="qty-btn plus" aria-label="Tăng" @click.prevent="incQty(item)">+</button>
                           </div>
                         </li>
                         <li v-if="cartPreview.length === 0" class="mini_cart_item"><p class="text-center">Giỏ hàng trống</p></li>
@@ -344,7 +346,6 @@
                       </p>
                       <p class="buttons">
                         <a href="#" class="vs-btn" @click.prevent="goToCart">View cart</a>
-                        <a href="/checkout.html" class="vs-btn checkout">Checkout</a>
                       </p>
                     </div>
                   </div>
@@ -361,7 +362,7 @@
 <script setup>
 import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { useRouter } from 'vue-router'
-import { getCart, getCartDiscount, getCartDiscountDetail } from '@/api/cart'
+import { getCart, getCartDiscount, getCartDiscountDetail, updateCartItemQuantity, removeFromCart } from '@/api/cart'
 import { on as onEvent, off as offEvent } from '@/utils/eventBus'
 
 const router = useRouter()
@@ -371,6 +372,7 @@ const cartSignal = ref(0)
 const showCartPreview = ref(false)
 const appliedDiscount = ref('')
 const appliedDiscountDetail = ref(null)
+let hideTimer = null
 
 function refreshPreview() {
   try {
@@ -385,11 +387,26 @@ function refreshPreview() {
 
 function showPreview() {
   refreshPreview()
+  cancelHide()
   showCartPreview.value = true
 }
 
 function hidePreview() {
   showCartPreview.value = false
+}
+
+function scheduleHide() {
+  cancelHide()
+  hideTimer = setTimeout(() => {
+    showCartPreview.value = false
+  }, 200) // slight delay so users can move into the panel
+}
+
+function cancelHide() {
+  if (hideTimer) {
+    clearTimeout(hideTimer)
+    hideTimer = null
+  }
 }
 
 function goToCart() {
@@ -403,7 +420,8 @@ const cartCount = computed(() => {
   void cartSignal.value
   try {
     const c = getCart() || []
-    return c.reduce((sum, it) => sum + (Number(it.soluong) || 0), 0)
+    // show distinct book count instead of total quantities
+    return c.length
   } catch (e) {
     return 0
   }
@@ -435,11 +453,12 @@ onMounted(() => {
 
 onUnmounted(() => {
   try { offEvent('cart-changed', onCartChanged) } catch (e) {}
+  cancelHide()
 })
 
 function formatPrice(v) {
   const n = Number(v || 0)
-  return n.toLocaleString('en-US', { style: 'currency', currency: 'USD' })
+  return n.toLocaleString('vi-VN', { style: 'currency', currency: 'VND' })
 }
 
 function getImage(filename) {
@@ -454,4 +473,103 @@ function getImage(filename) {
     return require('@/assets/img/cart/cat-img-1.jpg')
   }
 }
+
+function onQtyChange(item, value) {
+  const raw = String(value ?? '').trim()
+  const n = Number.parseInt(raw, 10)
+  if (!Number.isFinite(n) || Number.isNaN(n)) return
+  if (n <= 0) {
+    // qty <= 0 means remove
+    removeFromCart(item.masach)
+  } else {
+    updateCartItemQuantity(item.masach, n)
+  }
+  // refresh quick preview immediately
+  refreshPreview()
+  // bump signal to update computed values
+  cartSignal.value = (cartSignal.value || 0) + 1
+}
+
+function onRemove(item) {
+  removeFromCart(item.masach)
+  refreshPreview()
+  cartSignal.value = (cartSignal.value || 0) + 1
+}
+
+function incQty(item) {
+  const next = Number(item.soluong || 0) + 1
+  updateCartItemQuantity(item.masach, next)
+  refreshPreview()
+  cartSignal.value = (cartSignal.value || 0) + 1
+}
+
+function decQty(item) {
+  const next = Number(item.soluong || 0) - 1
+  if (next <= 0) {
+    removeFromCart(item.masach)
+  } else {
+    updateCartItemQuantity(item.masach, next)
+  }
+  refreshPreview()
+  cartSignal.value = (cartSignal.value || 0) + 1
+}
 </script>
+
+<style scoped>
+/* Quantity controls inside cart preview */
+.qty-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.qty-input {
+  width: 72px;
+  height: 34px;
+  text-align: center;
+  border: 1px solid #e5e5e5;
+  border-radius: 4px;
+  background: #fff;
+  outline: none;
+}
+
+/* Hide spinners for number input */
+.qty-input::-webkit-outer-spin-button,
+.qty-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.qty-input[type=number] {
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+.qty-btn {
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #e5e5e5;
+  border-radius: 4px;
+  background: #fff;
+  color: #333;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  transition: all .15s ease;
+}
+.qty-btn:hover {
+  background: #f5f5f5;
+}
+
+/* Keep remove icon aligned nicely */
+.mini_cart_item .remove {
+  float: right;
+  color: #333;
+}
+.mini_cart_item .remove:hover {
+  color: #e74c3c;
+}
+</style>

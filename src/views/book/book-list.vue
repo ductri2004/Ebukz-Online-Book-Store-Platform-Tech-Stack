@@ -15,8 +15,8 @@
                 alt="product image"
               >
               <div class="product-btns">
-                <a href="#" class="icon-btn wishlist" @click.prevent="addToWishlist(book)">
-                  <i class="far fa-heart"></i>
+                <a href="#" class="icon-btn wishlist" @click.prevent="toggleWishlist(book)" :class="{ active: isWished(book.MASACH) }" :title="isWished(book.MASACH) ? 'Bỏ yêu thích' : 'Thêm yêu thích'">
+                  <i :class="isWished(book.MASACH) ? 'fas fa-heart' : 'far fa-heart'"></i>
                 </a>
               </div>
               <ul class="post-box" v-if="book.ISHOT || book.DISCOUNT">
@@ -82,6 +82,8 @@
 import { ref, onMounted, watch, computed } from 'vue'
 import { listBook } from '@/api/book'
 import { addToCart } from '@/api/cart'
+import { toggleWishlist as toggleWishlistApi, getWishlistIds } from '@/api/wishlist'
+import { on as onEvent } from '@/utils/eventBus'
 
 // Nhận props từ component cha
 const props = defineProps({
@@ -219,15 +221,23 @@ const handleAddToCart = (book) => {
   }
 }
 
-// Thêm vào wishlist
-const addToWishlist = (book) => {
-  console.log('Add to wishlist:', book)
-  alert(`❤️ Đã thêm "${book.TENSACH}" vào danh sách yêu thích`)
+// Wishlist state
+const wishlistIds = ref(getWishlistIds())
+function isWished(id) { return wishlistIds.value.has(id) }
+function toggleWishlist(book) {
+  toggleWishlistApi({
+    MASACH: book.MASACH,
+    TENSACH: book.TENSACH,
+    GIATIEN: book.GIATIEN,
+    URLSACH: book.URLSACH ?? book.ANHSACH,
+  })
+  wishlistIds.value = getWishlistIds()
 }
 
 onMounted(() => {
   // Load toàn bộ sách một lần
   fetchBooks()
+  try { onEvent('wishlist-changed', () => { wishlistIds.value = getWishlistIds() }) } catch (e) {}
 })
 </script>
 
@@ -301,6 +311,15 @@ onMounted(() => {
   background-color: #ff6b35;
   color: white;
   transform: scale(1.1);
+}
+
+/* Active (đã yêu thích) */
+.icon-btn.wishlist.active {
+  background-color: #ff6b35;
+  color: #fff;
+}
+.icon-btn.wishlist.active i {
+  color: #fff;
 }
 
 .icon-btn.wishlist i {

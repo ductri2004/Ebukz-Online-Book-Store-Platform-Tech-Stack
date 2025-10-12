@@ -67,6 +67,39 @@ export function addToCart(product) {
   return cart;
 }
 
+// Update quantity of a cart item; if qty <= 0, remove the item
+export function updateCartItemQuantity(masach, qty) {
+  try {
+    const newQty = Math.max(0, Number(qty || 0));
+    const cart = getCart();
+    const idx = cart.findIndex((it) => it.masach === masach);
+    if (idx === -1) return cart;
+    if (newQty <= 0) {
+      cart.splice(idx, 1);
+    } else {
+      cart[idx].soluong = newQty;
+    }
+    saveCart(cart);
+    return cart;
+  } catch (e) {
+    console.warn('updateCartItemQuantity failed', e);
+    return getCart();
+  }
+}
+
+// Remove an item from cart by MASACH
+export function removeFromCart(masach) {
+  try {
+    const cart = getCart();
+    const next = cart.filter((it) => it.masach !== masach);
+    saveCart(next);
+    return next;
+  } catch (e) {
+    console.warn('removeFromCart failed', e);
+    return getCart();
+  }
+}
+
 // Discount helpers: store the applied discount code separately from items
 export function getCartDiscount() {
   try {
