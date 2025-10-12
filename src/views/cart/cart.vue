@@ -64,8 +64,9 @@
             <div style="display:flex; gap:8px; margin-top:6px; align-items:center">
               <input id="discount" v-model="discountCode" placeholder="Nhập mã giảm giá" />
               <button class="btn-apply whitespace-nowrap" @click="applyDiscount">Áp dụng</button>
+              <button v-if="discountDetail" class="btn-cancel-code whitespace-nowrap" @click="clearDiscount">Hủy mã</button>
             </div>
-            <p v-if="discountMessage" style="color:#b33;margin-top:6px">{{ discountMessage }}</p>
+            <p v-if="discountMessage && !discountDetail" style="color:#b33;margin-top:6px">{{ discountMessage }}</p>
 
             <!-- payment method selection -->
             <div class="pay-method">
@@ -153,6 +154,8 @@ import axios from 'axios'
 import { createOrder } from '@/api/order'
 import { emit as emitEvent } from '@/utils/eventBus'
 import request from '@/api/request'
+// element-plus notification (library already installed per user)
+import { ElNotification } from 'element-plus'
 
 const router = useRouter()
 const cart = ref([])
@@ -183,6 +186,16 @@ function getImage(filename) {
 function formatPrice(v) {
   const n = Number(v || 0)
   return n.toLocaleString('vi-VN') + '₫'
+}
+
+// small helper to show success toast
+function notifySuccess(title, message) {
+  try {
+    ElNotification({ title: title || 'Success', message: message || '', type: 'success' })
+  } catch (e) {
+    // fallback if element-plus not mounted for some reason
+    try { alert(message || title || 'Thành công') } catch (_) {}
+  }
 }
 
 const subtotal = computed(() => cart.value.reduce((s, it) => s + Number(it.gia || 0) * Number(it.soluong || 0), 0))
@@ -219,6 +232,16 @@ function decrease(item) {
   if ((Number(item.soluong) || 1) <= 1) return
   item.soluong = Number(item.soluong) - 1
   saveAndEmit()
+}
+
+// clear applied discount code and detail
+function clearDiscount() {
+  try { setCartDiscount('') } catch (e) {}
+  try { clearCartDiscountDetail() } catch (e) {}
+  discountDetail.value = null
+  discountMessage.value = ''
+  // keep the code input but you can also wipe it
+  // discountCode.value = ''
 }
 
 function onQtyChange(item) {
@@ -261,7 +284,7 @@ async function saveOrderAndClear() {
 
     if (!currentUserId) {
       // if no logged-in user, ask to login
-      alert('Vui lòng đăng nhập trước khi lưu đơn hàng')
+      try { ElNotification({ title: 'Warning', message: 'Vui lòng đăng nhập trước khi lưu đơn hàng', type: 'warning' }) } catch (e) { alert('Vui lòng đăng nhập trước khi lưu đơn hàng') }
       showQr.value = false
       return
     }
@@ -291,7 +314,7 @@ async function saveOrderAndClear() {
     // `createOrder` uses the request wrapper which returns `response.data` directly
     if (res?.success) {
       const madonhang = res.madonhang
-      alert(madonhang ? `Đã lưu đơn hàng ${madonhang}` : 'Đã lưu đơn hàng')
+      notifySuccess('Success', madonhang ? `Đã thanh toán và lưu đơn hàng ${madonhang}` : 'Đã thanh toán và lưu đơn hàng thành công')
       // clear local cart and notify other parts of the app to refresh (books stock changed)
   clearCart()
   try { setCartDiscount('') } catch (e) {}
@@ -300,11 +323,11 @@ async function saveOrderAndClear() {
       showQr.value = false
     } else {
       console.error('API trả về lỗi', res?.data)
-      alert('Có lỗi khi lưu đơn hàng')
+      try { ElNotification({ title: 'Error', message: 'Có lỗi khi lưu đơn hàng', type: 'error' }) } catch (e) { alert('Có lỗi khi lưu đơn hàng') }
     }
   } catch (e) {
     console.error(e)
-    alert('Có lỗi khi lưu đơn hàng')
+    try { ElNotification({ title: 'Error', message: 'Có lỗi khi lưu đơn hàng', type: 'error' }) } catch (_) { alert('Có lỗi khi lưu đơn hàng') }
   }
 }
 
@@ -329,7 +352,8 @@ async function applyDiscount() {
     setCartDiscount(code)
     setCartDiscountDetail(detail)
     discountDetail.value = detail
-    discountMessage.value = `Đã áp dụng mã ${code}`
+    discountMessage.value = ''
+    notifySuccess('Success', `Áp dụng mã ${code} thành công`)
   } catch (e) {
     console.error(e)
     discountMessage.value = e?.response?.data?.message || 'Lỗi khi kiểm tra mã'
@@ -423,6 +447,7 @@ async function applyDiscount() {
 .coupon { display:flex; gap:12px; align-items:center }
 .coupon input { padding:10px 12px; border-radius:999px; border:1px solid #f0e0e0; width:260px }
 .btn-apply { background:#ff8a66; color:#fff; border:none; padding:10px 16px; border-radius:999px; cursor:pointer }
+.btn-cancel-code { background:#fff; color:#c0392b; border:1px solid #f2bdb3; padding:10px 14px; border-radius:999px; cursor:pointer }
 .actions { display:flex; gap:12px }
 .btn-update { background:#fff; border:1px solid #e6a6a6; padding:10px 18px; border-radius:999px }
 .btn-continue { display:inline-flex; align-items:center; padding:10px 18px; background:#ff8a66; color:#fff; border-radius:999px }
