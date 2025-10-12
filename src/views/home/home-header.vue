@@ -150,7 +150,7 @@
         <div class="row justify-content-sm-between justify-content-center align-items-center gx-sm-0">
           <div class="col-auto">
             <div class="header-logo">
-              <a href="index.html"><img src="@/assets/img/dark-logo.svg" alt="Ebukz" class="logo"></a>
+              <router-link to="/home"><img src="@/assets/img/dark-logo.svg" alt="Ebukz" class="logo"></router-link>
             </div>
           </div>
           <div class="col-auto">
@@ -313,7 +313,7 @@
                 <div class="header-cart" @mouseenter="showPreview" @mouseleave="hidePreview">
                   <a href="#" class="vs-icon has-badge" @click.prevent="goToCart"><i class="fa-solid fa-basket-shopping"></i><span
                       class="badge">{{ cartCount }}</span></a>
-                  <div class="woocommerce widget_shopping_cart" v-if="showCartPreview">
+                  <div class="woocommerce widget_shopping_cart">
                     <div class="widget_shopping_cart_content">
                       <ul class="cart_list">
                         <li v-for="(item, idx) in cartPreview" :key="item.masach || idx" class="mini_cart_item">
@@ -342,7 +342,7 @@
                         <strong>Tổng:</strong>
                         <span class="amount">{{ formatPrice(Math.max(0, subtotal - (appliedDiscountDetail.amount || 0))) }}</span>
                       </p>
-                      <p class="buttons">
+                      <p class="buttons flex gap-3">
                         <a href="#" class="vs-btn" @click.prevent="goToCart">View cart</a>
                         <a href="/checkout.html" class="vs-btn checkout">Checkout</a>
                       </p>
@@ -393,7 +393,7 @@ function hidePreview() {
 }
 
 function goToCart() {
-  router.push({ path: '/cart' })
+  router.push({ path: '/home/cart' })
 }
 
 // (refreshPreview already declared above)

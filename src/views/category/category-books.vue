@@ -80,7 +80,7 @@ const props = defineProps({
   },
   viewMoreLink: {
     type: String,
-    default: '/books'
+    default: '/home/books'
   }
 })
 

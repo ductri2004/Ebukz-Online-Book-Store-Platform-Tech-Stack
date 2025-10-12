@@ -70,7 +70,6 @@ Version: 1.0.0
   --theme-color: #D16655;
   --secondary-color: #BD7579;
   --title-color: #2E4A5B;
-  --body-color: #F8EBE5;
   --text-color: #505050;
   --smoke-color: #F3ECDC;
   --black-color: #000000;
@@ -6087,7 +6086,6 @@ a.text-theme:hover,
 .header-search {
   display: flex;
   max-width: 100%;
-  background-color: var(--body-color);
   border-radius: 50px;
   position: relative;
   padding: 13px 30px;
@@ -6103,7 +6101,6 @@ a.text-theme:hover,
   border-radius: 4px;
   font-size: 16px;
   color: var(--title-color);
-  background-color: var(--body-color);
   transition: all ease 0.4s;
 }
 .header-search input::placeholder {

@@ -1,6 +1,6 @@
 <template>
     <!-- Cart preview moved to header component (use header-card) -->
-  <button class="back-to-top" id="backToTop" aria-label="Back to Top">
+  <!-- <button class="back-to-top" id="backToTop" aria-label="Back to Top">
     <span class="progress-circle">
       <svg viewBox="0 0 100 100">
         <circle class="bg" cx="50" cy="50" r="40"></circle>
@@ -8,7 +8,7 @@
       </svg>
       <span class="progress-percentage" id="progressPercentage">0%</span>
     </span>
-  </button>
+  </button> -->
 
   <!--==============================
   Hero Area
@@ -149,7 +149,7 @@
   </section>
   <!-- Top Categories End -->
   <!-- Best selling start -->
-  <section class="selling-layout1 space" data-bg-src="@/assets/img/bg/selling-bg.jpg">
+  <!-- <section class="selling-layout1 space" data-bg-src="@/assets/img/bg/selling-bg.jpg">
     <div class="container">
       <div class="row g-4 gx-40 align-items-center">
         <div class="col-xl-5">
@@ -194,7 +194,7 @@
         </div>
       </div>
     </div>
-  </section>
+  </section> -->
   <!-- Best selling End -->
   <!-- Sách Thiếu Nhi Start -->
   <CategoryBooks 
@@ -214,7 +214,7 @@
   
   <!-- Book Of The Month End -->
   <!-- Testimonial Area  -->
-  <section class="vs-testi__layout1 space">
+  <!-- <section class="vs-testi__layout1 space">
     <div class="container">
       <div class="row g-5">
         <div class="col-xl-5">
@@ -309,10 +309,10 @@
         </div>
       </div>
     </div>
-  </section>
+  </section> -->
   <!-- Testimonial Area End  -->
   <!-- Blog Area Start  -->
-  <section class="custom-space-bottom">
+  <!-- <section class="custom-space-bottom">
     <div class="container">
       <div class="title-area2 animation-style1 title-anime">
         <h2 class="sec-title title-anime__title">Blog And News</h2>
@@ -482,7 +482,7 @@
         </div>
       </div>
     </div>
-  </section>
+  </section> -->
   <!-- Blog Area End  -->
  
   <!--********************************
@@ -570,7 +570,7 @@ function hidePreview() {
 function goToCart() {
   // navigate to /cart using router
   // `useRouter` cannot be used inside template directly, we need to import it
-  router.push({ path: "/cart" });
+  router.push({ path: "/home/cart" });
 }
 
 // Thêm sản phẩm vào giỏ từ API
