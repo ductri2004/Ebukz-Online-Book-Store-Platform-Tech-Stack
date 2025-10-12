@@ -70,7 +70,6 @@ Version: 1.0.0
   --theme-color: #D16655;
   --secondary-color: #BD7579;
   --title-color: #2E4A5B;
-  --body-color: #F8EBE5;
   --text-color: #505050;
   --smoke-color: #F3ECDC;
   --black-color: #000000;
@@ -87,7 +86,7 @@ Version: 1.0.0
   --main-container3: 1340px;
   --main-container4: 1920px;
   --container-gutters: 30px;
-  --section-space: 80px;
+  --section-space: 40px;
   --section-space-mobile: 60px;
   --section-title-space: 60px;
   --ripple-ani-duration: 5s;
@@ -4853,7 +4852,9 @@ a.text-theme:hover,
 
 /*------------------- 4.2. Header  -------------------*/
 .vs-header {
-  position: relative;
+  position: fixed;
+  top: 0;
+  width: 100%;
   z-index: 41;
 }
 
@@ -5742,18 +5743,18 @@ a.text-theme:hover,
   width: 50px;
   height: 50px;
   line-height: 50px;
-  background-color: var(--title-color);
-  border-color: var(--title-color);
+  /* background-color: var(--title-color); */
+  /* border-color: var(--title-color); */
   transition: all 0.5s ease;
 }
 .header-layout1.style2 .header-cart .vs-icon .badge {
-  color: var(--theme-color);
-  background-color: var(--white-color);
+  /* color: var(--theme-color); */
+  /* background-color: var(--white-color); */
   transition: all 0.5s ease;
 }
 .header-layout1.style2 .header-cart .vs-icon:hover {
-  background-color: var(--white-color);
-  border-color: var(--white-color);
+  /* background-color: var(--white-color); */
+  /* border-color: var(--white-color); */
 }
 .header-layout1.style2 .header-cart .vs-icon:hover .badge {
   color: var(--white-color);
@@ -6087,7 +6088,6 @@ a.text-theme:hover,
 .header-search {
   display: flex;
   max-width: 100%;
-  background-color: var(--body-color);
   border-radius: 50px;
   position: relative;
   padding: 13px 30px;
@@ -6103,7 +6103,6 @@ a.text-theme:hover,
   border-radius: 4px;
   font-size: 16px;
   color: var(--title-color);
-  background-color: var(--body-color);
   transition: all ease 0.4s;
 }
 .header-search input::placeholder {
@@ -12881,7 +12880,7 @@ span.select2-selection.select2-selection--single:focus {
 }
 
 .product-title {
-  font-size: 20px;
+  font-size: 16px;
   font-family: var(--title-font);
   margin-bottom: 0;
   line-height: 100%;

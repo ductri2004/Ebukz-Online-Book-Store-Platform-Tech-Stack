@@ -27,6 +27,17 @@ const routes = [
         name: "home",
         component: () => import("@/views/home/home.vue"),
       },
+      {
+        path: "cart",
+        name: "cart",
+        component: () => import("@/views/cart/cart.vue"),
+      },
+      {
+        path: "books",
+        name: "books",
+        component: () => import("@/views/book/book-list.vue"),
+      },
+      
     ],
   },
   {
@@ -43,27 +54,7 @@ const routes = [
     path: "/reset-password",
     name: "reset-password",
     component: () => import("@/views/auth/reset-password.vue"),
-  },
-
-  // 💥 Thêm route giỏ hàng tại đây
-  {
-    path: "/cart",
-    name: "cart",
-    component: () => import("@/views/cart/cart.vue"),
-  },
-  // Route danh sách sách
-  {
-    path: "/books",
-    name: "book-list",
-    component: () => import("@/views/home/home-layout.vue"),
-    children: [
-      {
-        path: "",
-        name: "books",
-        component: () => import("@/views/book/book-list.vue"),
-      },
-    ],
-  },
+  }, 
   {
     path: "/admin",
     name: "admin",
