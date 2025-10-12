@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div class="mt-50">
     <div class="row gy-30 mb-40">
       <div 
         v-for="book in paginatedBooks" 
