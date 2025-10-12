@@ -1,7 +1,7 @@
 <template>
     <HomeHeader class="py-5"></HomeHeader>
     <router-view> </router-view>
-    <HomeFooter class="py-5"></HomeFooter>
+    <HomeFooter ></HomeFooter>
 </template>
 
 <script setup>

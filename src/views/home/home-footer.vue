@@ -2,7 +2,7 @@
      <!--==============================
 	  Footer Area
 	============================== -->
-  <footer class="footer-layout1 style2 z-index-common">
+  <footer class="footer-layout1 style2 z-index-common !mt-40">
     <!-- Cta Area -->
     <div class="container">
       <div class="cta-layout1 style2 z-index-common blog-title">
