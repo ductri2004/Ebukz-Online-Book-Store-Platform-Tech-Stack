@@ -14,7 +14,7 @@ const routes = [
       {
         path: "",
         name: "wishlist-index",
-        component: () => import("@/views/wishlist/wishlist.vue"),
+        component: () => import("@/views/home/wishlist.vue"),
       },
     ],
   },
