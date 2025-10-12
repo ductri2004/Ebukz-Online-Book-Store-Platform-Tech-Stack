@@ -22,8 +22,8 @@
                 @error="handleImageError"
               >
               <div class="product-btns">
-                <a href="#" class="icon-btn wishlist" @click.prevent="addToWishlist(book)">
-                  <i class="far fa-heart"></i>
+                <a href="#" class="icon-btn wishlist" @click.prevent="toggleWishlist(book)" :class="{ active: isWished(book.MASACH) }" :title="isWished(book.MASACH) ? 'Bỏ yêu thích' : 'Thêm yêu thích'">
+                  <i :class="isWished(book.MASACH) ? 'fas fa-heart' : 'far fa-heart'"></i>
                 </a>
                 <a href="#" class="icon-btn cart" @click.prevent="handleAddToCart(book)">
                   <i class="fa-solid fa-basket-shopping"></i>
@@ -63,6 +63,8 @@
 import { ref, computed, onMounted } from 'vue'
 import { listBook } from '@/api/book'
 import { addToCart } from '@/api/cart'
+import { toggleWishlist as toggleWishlistApi, getWishlistIds } from '@/api/wishlist'
+import { on as onEvent } from '@/utils/eventBus'
 
 // Props
 const props = defineProps({
@@ -153,17 +155,31 @@ const handleAddToCart = (book) => {
   }
 }
 
-// Thêm vào wishlist
-const addToWishlist = (book) => {
-  console.log('Add to wishlist:', book)
-  alert(`❤️ Đã thêm "${book.TENSACH}" vào danh sách yêu thích`)
+// Wishlist reactive ids for current view
+const wishlistIds = ref(getWishlistIds())
+function isWished(id) { return wishlistIds.value.has(id) }
+function toggleWishlist(book) {
+  toggleWishlistApi({
+    MASACH: book.MASACH,
+    TENSACH: book.TENSACH,
+    GIATIEN: book.GIATIEN,
+    URLSACH: book.URLSACH ?? book.ANHSACH,
+  })
+  wishlistIds.value = getWishlistIds()
 }
 
 onMounted(() => {
   fetchBooks()
+  try { onEvent('wishlist-changed', () => { wishlistIds.value = getWishlistIds() }) } catch (e) {}
 })
 </script>
 
 <style scoped>
-/* Keep original styling */
+/* Wishlist active (đã yêu thích) */
+.icon-btn.wishlist.active {
+  background-color: #ff6b35;
+  border-color: transparent;
+  color: #fff;
+}
+.icon-btn.wishlist.active i { color: #fff; }
 </style>
