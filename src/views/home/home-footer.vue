@@ -2,7 +2,7 @@
      <!--==============================
 	  Footer Area
 	============================== -->
-  <footer class="footer-layout1 style2 z-index-common">
+  <footer class="footer-layout1 style2 z-index-common !mt-40">
     <!-- Cta Area -->
     <div class="container">
       <div class="cta-layout1 style2 z-index-common blog-title">
@@ -106,7 +106,7 @@
         </div>
       </div>
     </div>
-    <div class="bottom-info">
+<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3725.155161389424!2d106.6260906748054!3d10.806153889344442!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31752be27d8b4f4d%3A0x92dcba2950430867!2zVHLGsOG7nW5nIMSQ4bqhaSBo4buNYyBDw7RuZyBUaMawxqFuZyBUUC4gSOG7kyBDaMOtIE1pbmggKEhVSVQp!5e1!3m2!1svi!2s!4v1760277843515!5m2!1svi!2s" width="600" height="450" style="border:0;" allowfullscreen="false" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>    <div class="bottom-info">
       <div class="container">
         <div class="row g-4 justify-content-lg-around align-items-center justify-content-center">
           <div class="col-lg-4">

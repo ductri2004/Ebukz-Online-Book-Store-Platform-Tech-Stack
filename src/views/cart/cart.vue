@@ -63,7 +63,7 @@
             <label for="discount">Mã giảm giá</label>
             <div style="display:flex; gap:8px; margin-top:6px; align-items:center">
               <input id="discount" v-model="discountCode" placeholder="Nhập mã giảm giá" />
-              <button class="btn-apply" @click="applyDiscount">Áp dụng</button>
+              <button class="btn-apply whitespace-nowrap" @click="applyDiscount">Áp dụng</button>
             </div>
             <p v-if="discountMessage" style="color:#b33;margin-top:6px">{{ discountMessage }}</p>
 
@@ -355,7 +355,7 @@ async function applyDiscount() {
 .cart-row .meta { font-size:12px; color:#777; margin-bottom:8px }
 .cart-row .price { color:#d9534f; font-weight:700; margin-bottom:8px }
 .qty-row { display:flex; align-items:center; gap:8px }
-.qty-btn { width:34px; height:34px; border-radius:6px; border:1px solid #e3e7ef; background:#fff; cursor:pointer }
+.qty-btn { width:34px; height:34px; border-radius:6px; border:1px solid #e3e7ef; background:#fff; cursor:pointer; color: black }
 .qty-input { width:64px; text-align:center; padding:6px; border:1px solid #eee; border-radius:6px }
 .line-right { width:140px; text-align:right }
 .line-right .sub { font-weight:700; margin-bottom:10px }
@@ -435,7 +435,7 @@ async function applyDiscount() {
 .summary-bottom { width:100%; position:relative; margin-top:20px; display:flex; justify-content:center }
 
 /* card inside bottom summary to match previous summary visual weight */
-.summary-bottom .summary-card { width:340px; padding:18px 20px; border-radius:12px; background:linear-gradient(180deg,#fff,#f8fbff); box-shadow:0 8px 30px rgba(11,22,40,0.06) }
+.summary-bottom .summary-card { width:100%; padding:18px 20px; border-radius:12px; background:linear-gradient(180deg,#fff,#f8fbff); box-shadow:0 8px 30px rgba(11,22,40,0.06) }
 .summary-bottom .discount-row { display:block }
 .summary-bottom input#discount { width:100%; padding:10px 12px; border-radius:8px; border:1px solid #eee; box-sizing:border-box }
 .summary-bottom .btn-apply { padding:10px 14px }

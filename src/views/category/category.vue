@@ -139,7 +139,6 @@ onMounted(() => {
   text-align: center;
   padding: 15px;
   border-radius: 8px;
-  background: #fff;
 }
 
 .categorie-style1:hover {
@@ -181,7 +180,6 @@ onMounted(() => {
 }
 
 .categorie-style1.active {
-  background-color: #f0f0f0;
   border-radius: 8px;
 }
 

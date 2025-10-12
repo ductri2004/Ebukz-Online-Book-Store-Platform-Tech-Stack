@@ -180,10 +180,45 @@
                   <div class="header-info_icon">
                     <i class="fas fa-phone"></i>
                   </div>
-                  <div class="media-body">
-                    <span class="header-info_label">Call Us 24/7</span>
-                    <div class="header-info_link"><a href="tel:+1234567890">(00) 3349 0491 887</a></div>
+                    <div class="header-cart" @mouseenter="showPreview" @mouseleave="hidePreview">
+                  <a href="#" class="vs-icon has-badge" @click.prevent="goToCart"><i class="fa-solid fa-basket-shopping"></i><span
+                      class="badge">{{ cartCount }}</span></a>
+                  <div class="woocommerce widget_shopping_cart">
+                    <div class="widget_shopping_cart_content">
+                      <ul class="cart_list">
+                        <li v-for="(item, idx) in cartPreview" :key="item.masach || idx" class="mini_cart_item">
+                          <a href="#" class="remove"><i class="far fa-times"></i></a>
+                          <a href="#" class="img"><img :src="getImage(item.anhsach)" alt="Cart Image"></a>
+                          <a href="#" class="product-title">{{ item.tensach }}</a>
+                          <span class="amount">{{ formatPrice(item.gia) }}</span>
+                          <div class="quantity">
+                            <input type="number" class="qty-input" :value="item.soluong" readonly>
+                          </div>
+                        </li>
+                        <li v-if="cartPreview.length === 0" class="mini_cart_item"><p class="text-center">Giỏ hàng trống</p></li>
+                      </ul>
+                      <p class="total">
+                        <strong>Subtotal:</strong>
+                        <span class="amount">
+                          <span v-if="appliedDiscountDetail" style="text-decoration:line-through;color:#999;margin-right:8px">{{ formatPrice(subtotal) }}</span>
+                          <span v-else>{{ formatPrice(subtotal) }}</span>
+                        </span>
+                      </p>
+                      <p v-if="appliedDiscountDetail" class="total" style="margin-top:6px">
+                        <strong>Giảm:</strong>
+                        <span class="amount">-{{ formatPrice(appliedDiscountDetail.amount || (appliedDiscountDetail.meta?.GIA_TRI || 0)) }}</span>
+                      </p>
+                      <p v-if="appliedDiscountDetail" class="total" style="margin-top:6px">
+                        <strong>Tổng:</strong>
+                        <span class="amount">{{ formatPrice(Math.max(0, subtotal - (appliedDiscountDetail.amount || 0))) }}</span>
+                      </p>
+                      <p class="buttons flex gap-3">
+                        <a href="#" class="vs-btn" @click.prevent="goToCart">View cart</a>
+                        <a href="/checkout.html" class="vs-btn checkout">Checkout</a>
+                      </p>
+                    </div>
                   </div>
+                </div>
                 </div>
               </div>
             </div>
@@ -191,7 +226,7 @@
         </div>
       </div>
     </div>
-    <div class="sticky-wrapper header-bottom">
+    <!-- <div class="sticky-wrapper header-bottom">
       <div class="sticky-active">
         <div class="container">
           <div class="menu-top">
@@ -355,7 +390,7 @@
           </div>
         </div>
       </div>
-    </div>
+    </div> -->
   </header>
 </template>
 
@@ -410,7 +445,7 @@ function cancelHide() {
 }
 
 function goToCart() {
-  router.push({ path: '/cart' })
+  router.push({ path: '/home/cart' })
 }
 
 // (refreshPreview already declared above)
