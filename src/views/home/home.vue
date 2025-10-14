@@ -505,6 +505,7 @@ import { on as onEvent, off as offEvent } from '@/utils/eventBus'
 import BookList from '../book/book-list.vue'
 import Category from '../category/category.vue'
 import CategoryBooks from '../category/category-books.vue'
+import { ElNotification } from 'element-plus'
 
 const books = ref([]);
 const router = useRouter();
@@ -518,6 +519,7 @@ function isWished(id) {
   try { return wishlistIds.value.has(id) } catch (e) { return false }
 }
 function toggleWishlist(book) {
+  const wasWished = isWished(book.MASACH)
   toggleWishlistApi({
     MASACH: book.MASACH,
     TENSACH: book.TENSACH,
@@ -525,6 +527,13 @@ function toggleWishlist(book) {
     URLSACH: book.URLSACH ?? book.ANHSACH,
   })
   wishlistIds.value = getWishlistIds()
+  try {
+    ElNotification({
+      title: 'Success',
+      message: wasWished ? `Đã bỏ khỏi yêu thích: ${book.TENSACH}` : `Đã thêm vào yêu thích: ${book.TENSACH}`,
+      type: 'success',
+    })
+  } catch (e) {}
 }
 // Xử lý khi chọn category - nhận MADANHMUC từ CategoryGrid
 function handleCategorySelected(categoryId) {
@@ -604,7 +613,9 @@ function handleAddToCart(book) {
     URLSACH: book.URLSACH ?? book.ANHSACH,
     SOLUONG: 1,
   });
-  alert(` Đã thêm "${book.TENSACH}" vào giỏ hàng!`);
+  try {
+    ElNotification({ title: 'Success', message: `Đã thêm vào giỏ: ${book.TENSACH}`, type: 'success' })
+  } catch (e) {}
 }
 
 // Xử lý ảnh + format giá

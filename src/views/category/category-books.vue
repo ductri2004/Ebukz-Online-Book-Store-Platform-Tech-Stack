@@ -65,6 +65,7 @@ import { listBook } from '@/api/book'
 import { addToCart } from '@/api/cart'
 import { toggleWishlist as toggleWishlistApi, getWishlistIds } from '@/api/wishlist'
 import { on as onEvent } from '@/utils/eventBus'
+import { ElNotification } from 'element-plus'
 
 // Props
 const props = defineProps({
@@ -148,10 +149,10 @@ const handleAddToCart = (book) => {
       URLSACH: book.URLSACH ?? book.ANHSACH,
       SOLUONG: 1,
     })
-    alert(`🛒 Đã thêm "${book.TENSACH}" vào giỏ hàng!`)
+    try { ElNotification({ title: 'Success', message: `Đã thêm vào giỏ: ${book.TENSACH}`, type: 'success' }) } catch (e) {}
   } catch (error) {
     console.error('Error adding to cart:', error)
-    alert('Có lỗi khi thêm vào giỏ hàng')
+    try { ElNotification({ title: 'Error', message: 'Có lỗi khi thêm vào giỏ hàng', type: 'error' }) } catch (e) {}
   }
 }
 
@@ -166,6 +167,14 @@ function toggleWishlist(book) {
     URLSACH: book.URLSACH ?? book.ANHSACH,
   })
   wishlistIds.value = getWishlistIds()
+  try {
+    const wished = wishlistIds.value.has(book.MASACH)
+    ElNotification({
+      title: 'Success',
+      message: wished ? `Đã thêm vào yêu thích: ${book.TENSACH}` : `Đã bỏ khỏi yêu thích: ${book.TENSACH}`,
+      type: 'success'
+    })
+  } catch (e) {}
 }
 
 onMounted(() => {

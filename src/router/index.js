@@ -84,6 +84,12 @@ const routes = [
 const router = createRouter({
   history: createWebHistory(),
   routes,
+  // always scroll to top when navigating pages within the site
+  scrollBehavior(to, from, savedPosition) {
+    if (savedPosition) return savedPosition
+    // Force to top-left; delay not necessary in history mode
+    return { left: 0, top: 0, behavior: 'auto' }
+  },
 });
 router.beforeEach((to, from, next) => {
   const user = localStorage.getItem("user");

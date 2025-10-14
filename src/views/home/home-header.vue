@@ -187,12 +187,14 @@
                     <div class="widget_shopping_cart_content">
                       <ul class="cart_list">
                         <li v-for="(item, idx) in cartPreview" :key="item.masach || idx" class="mini_cart_item">
-                          <a href="#" class="remove"><i class="far fa-times"></i></a>
+                          <a href="#" class="remove" @click.prevent="onRemove(item)" aria-label="Remove from cart"><i class="far fa-times"></i></a>
                           <a href="#" class="img"><img :src="getImage(item.anhsach)" alt="Cart Image"></a>
                           <a href="#" class="product-title">{{ item.tensach }}</a>
                           <span class="amount">{{ formatPrice(item.gia) }}</span>
-                          <div class="quantity">
-                            <input type="number" class="qty-input" :value="item.soluong" readonly>
+                          <div class="quantity qty-control">
+                            <button class="qty-btn minus" aria-label="Giảm" @click.prevent="decQty(item)">-</button>
+                            <input type="number" class="qty-input" :value="item.soluong" min="0" @change="onQtyChange(item, $event.target.value)" />
+                            <button class="qty-btn plus" aria-label="Tăng" @click.prevent="incQty(item)">+</button>
                           </div>
                         </li>
                         <li v-if="cartPreview.length === 0" class="mini_cart_item"><p class="text-center">Giỏ hàng trống</p></li>
@@ -214,7 +216,7 @@
                       </p>
                       <p class="buttons flex gap-3">
                         <a href="#" class="vs-btn" @click.prevent="goToCart">View cart</a>
-                        <a href="/checkout.html" class="vs-btn checkout">Checkout</a>
+                        <a href="#" class="vs-btn checkout" @click.prevent="clearAll">Xóa toàn bộ</a>
                       </p>
                     </div>
                   </div>
@@ -397,7 +399,7 @@
 <script setup>
 import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { useRouter } from 'vue-router'
-import { getCart, getCartDiscount, getCartDiscountDetail, updateCartItemQuantity, removeFromCart } from '@/api/cart'
+import { getCart, getCartDiscount, getCartDiscountDetail, updateCartItemQuantity, removeFromCart, saveCart, clearCartDiscount, clearCartDiscountDetail } from '@/api/cart'
 import { on as onEvent, off as offEvent } from '@/utils/eventBus'
 
 const router = useRouter()
@@ -412,7 +414,8 @@ let hideTimer = null
 function refreshPreview() {
   try {
     const c = getCart() || []
-    cartPreview.value = c.slice(0, 3)
+    // Show full list in the mini-cart; the list itself will scroll
+    cartPreview.value = c
     appliedDiscount.value = getCartDiscount() || ''
     appliedDiscountDetail.value = getCartDiscountDetail()
   } catch (e) {
@@ -548,6 +551,17 @@ function decQty(item) {
   refreshPreview()
   cartSignal.value = (cartSignal.value || 0) + 1
 }
+
+function clearAll() {
+  // empty cart and clear any applied discounts
+  try {
+    saveCart([])
+    clearCartDiscount()
+    clearCartDiscountDetail()
+  } catch (e) {}
+  refreshPreview()
+  cartSignal.value = (cartSignal.value || 0) + 1
+}
 </script>
 
 <style scoped>
@@ -557,16 +571,21 @@ function decQty(item) {
   align-items: center;
   gap: 8px;
   margin-top: 6px;
+  max-width: 100%;
+  flex-wrap: nowrap;        /* keep controls on one line */
+  white-space: nowrap;      /* avoid wrapping */
 }
 
 .qty-input {
-  width: 72px;
-  height: 34px;
+  display: inline-block;    /* avoid block-level wrap */
+  width: 56px !important;   /* override theme widths if any */
+  height: 28px;
   text-align: center;
   border: 1px solid #e5e5e5;
   border-radius: 4px;
   background: #fff;
   outline: none;
+  box-sizing: border-box;
 }
 
 /* Hide spinners for number input */
@@ -581,8 +600,9 @@ function decQty(item) {
 }
 
 .qty-btn {
-  width: 34px;
-  height: 34px;
+  flex: 0 0 auto;           /* prevent shrinking */
+  width: 28px;
+  height: 28px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -606,5 +626,66 @@ function decQty(item) {
 }
 .mini_cart_item .remove:hover {
   color: #e74c3c;
+}
+
+/* Make mini-cart list scrollable and compact so totals/buttons are visible */
+.woocommerce.widget_shopping_cart .widget_shopping_cart_content {
+  display: flex;
+  flex-direction: column;
+  max-height: 70vh; /* safety cap on very small screens */
+  /* prevent horizontal scroll leaking but don't clip controls */
+  overflow-x: hidden;
+}
+
+.woocommerce.widget_shopping_cart .cart_list {
+  flex: 1 1 auto;
+  max-height: 56vh; /* scroll area for items (more room for totals/buttons) */
+  overflow-y: auto;
+  overflow-x: hidden; /* no horizontal scroll */
+  padding-right: 6px; /* room for scrollbar */
+  padding-left: 6px;  /* avoid left-edge clipping of minus button */
+}
+
+/* Compact item styles */
+.mini_cart_item {
+  padding: 10px 0;
+  overflow: visible; /* ensure inner controls aren't clipped */
+}
+.mini_cart_item .img img {
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+}
+.mini_cart_item .product-title {
+  font-size: 14px;
+  line-height: 1.3;
+}
+.mini_cart_item .amount {
+  font-size: 14px;
+}
+
+/* Compact totals and buttons area */
+.woocommerce.widget_shopping_cart .total {
+  margin: 6px 0;
+  font-size: 14px;
+}
+.woocommerce.widget_shopping_cart .total strong {
+  font-size: 15px;
+}
+.woocommerce.widget_shopping_cart .buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+}
+.woocommerce.widget_shopping_cart .buttons .vs-btn {
+  padding: 8px 14px;
+  font-size: 14px;
+  border-radius: 8px;
+}
+
+/* Avoid horizontal overflow in item content */
+.mini_cart_item .product-title {
+  display: block;
+  word-break: break-word;
 }
 </style>

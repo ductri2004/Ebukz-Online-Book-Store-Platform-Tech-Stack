@@ -29,6 +29,7 @@
 import { ref, onMounted } from 'vue'
 import { getWishlist, removeFromWishlist } from '@/api/wishlist'
 import { addToCart } from '@/api/cart'
+import { ElNotification } from 'element-plus'
 
 const items = ref([])
 
@@ -39,6 +40,7 @@ function load() {
 function onRemove(it) {
   removeFromWishlist(it.masach)
   load()
+  try { ElNotification({ title: 'Success', message: `Đã bỏ yêu thích: ${it.tensach}`, type: 'success' }) } catch (e) {}
 }
 
 function onAddToCart(it) {
@@ -49,6 +51,7 @@ function onAddToCart(it) {
     ANHSACH: it.anhsach,
     SOLUONG: 1,
   })
+  try { ElNotification({ title: 'Success', message: `Đã thêm vào giỏ: ${it.tensach}`, type: 'success' }) } catch (e) {}
 }
 
 function getImage(filename) {
