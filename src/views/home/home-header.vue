@@ -138,7 +138,9 @@
                 <a href="#"><i class="fab fa-youtube"></i></a>
               </div>
               <div class="user-login">
-                <a href="#"><i class="fa-solid fa-user"></i></a>
+                <router-link to="/home/profile" title="Thông tin cá nhân">
+                  <i class="fa-solid fa-user"></i>
+                </router-link>
               </div>
             </div>
           </div>
@@ -155,8 +157,8 @@
           </div>
           <div class="col-auto">
             <div class="header-inner">
-              <form class="header-search">
-                <button class="searchBoxTggler" aria-label="search-button">
+              <form class="header-search" @submit.prevent="handleSearch">
+                <button class="searchBoxTggler" aria-label="search-button" type="submit">
                   <i class="fa-solid fa-magnifying-glass"></i>
                 </button>
                 <div class="d-flex align-items-center">
@@ -171,7 +173,12 @@
                       <li><a class="dropdown-item" href="#">Something else here</a></li>
                     </ul>
                   </div>
-                  <input type="text" placeholder="Search yourProduct’s.....">
+                  <input 
+                    type="text" 
+                    v-model="searchQuery" 
+                    placeholder="Tìm kiếm sách..."
+                    @keyup.enter="handleSearch"
+                  >
                 </div>
               </form>
               <div class="header-buttons">
@@ -409,6 +416,7 @@ const cartSignal = ref(0)
 const showCartPreview = ref(false)
 const appliedDiscount = ref('')
 const appliedDiscountDetail = ref(null)
+const searchQuery = ref('')
 let hideTimer = null
 
 function refreshPreview() {
@@ -449,6 +457,18 @@ function cancelHide() {
 
 function goToCart() {
   router.push({ path: '/home/cart' })
+}
+
+// Search functionality
+function handleSearch() {
+  if (searchQuery.value.trim()) {
+    // Chuyển đến trang books với query parameter
+    router.push({
+      path: '/home/books',
+      query: { search: searchQuery.value.trim() }
+    })
+    searchQuery.value = '' // Clear search box sau khi search
+  }
 }
 
 // (refreshPreview already declared above)

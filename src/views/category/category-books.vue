@@ -61,11 +61,14 @@
 
 <script setup>
 import { ref, computed, onMounted } from 'vue'
+import { useRouter } from 'vue-router'
 import { listBook } from '@/api/book'
 import { addToCart } from '@/api/cart'
 import { toggleWishlist as toggleWishlistApi, getWishlistIds } from '@/api/wishlist'
 import { on as onEvent } from '@/utils/eventBus'
 import { ElNotification } from 'element-plus'
+
+const router = useRouter()
 
 // Props
 const props = defineProps({
@@ -136,7 +139,7 @@ const handleImageError = (e) => {
 // Xem chi tiết sách
 const viewDetail = (book) => {
   console.log('View detail:', book)
-  alert('Chức năng xem chi tiết đang được phát triển')
+  router.push(`/home/book/${book.MASACH}`)
 }
 
 // Thêm vào giỏ hàng

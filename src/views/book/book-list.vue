@@ -1,5 +1,11 @@
 <template>
   <div class="mt-50">
+    <!-- Search Results Header -->
+    <div v-if="searchQuery" class="search-results-header mb-4">
+      <h3>Kết quả tìm kiếm cho: <span class="search-term">"{{ searchQuery }}"</span></h3>
+      <p class="text-muted">Tìm thấy {{ books.length }} quyển sách</p>
+    </div>
+    
     <div class="row gy-30 mb-40">
       <div 
         v-for="book in paginatedBooks" 
@@ -80,11 +86,15 @@
 
 <script setup>
 import { ref, onMounted, watch, computed } from 'vue'
+import { useRouter, useRoute } from 'vue-router'
 import { listBook } from '@/api/book'
 import { addToCart } from '@/api/cart'
 import { toggleWishlist as toggleWishlistApi, getWishlistIds } from '@/api/wishlist'
 import { on as onEvent } from '@/utils/eventBus'
 import { ElNotification } from 'element-plus'
+
+const router = useRouter()
+const route = useRoute()
 
 // Nhận props từ component cha
 const props = defineProps({
@@ -97,16 +107,28 @@ const props = defineProps({
 const allBooks = ref([]) // Lưu toàn bộ sách
 const currentPage = ref(1) // Trang hiện tại cho phân trang frontend
 const perPage = 4 // Số sách mỗi trang
+const searchQuery = computed(() => route.query.search || '')
 
-// Computed: Filter sách theo category (GIỐNG NHƯ CŨ)
+// Computed: Filter sách theo category VÀ search query
 const books = computed(() => {
-  // Nếu không có category được chọn, hiển thị tất cả
-  if (!props.selectedCategory) {
-    return allBooks.value
+  let filtered = allBooks.value
+  
+  // Filter theo category nếu có
+  if (props.selectedCategory) {
+    filtered = filtered.filter(book => book.MADANHMUC === props.selectedCategory)
   }
   
-  // Filter sách theo MADANHMUC
-  return allBooks.value.filter(book => book.MADANHMUC === props.selectedCategory)
+  // Filter theo search query nếu có
+  if (searchQuery.value) {
+    const query = searchQuery.value.toLowerCase()
+    filtered = filtered.filter(book => 
+      book.TENSACH?.toLowerCase().includes(query) ||
+      book.TACGIA?.toLowerCase().includes(query) ||
+      book.MOTA?.toLowerCase().includes(query)
+    )
+  }
+  
+  return filtered
 })
 
 // Computed: Tổng số trang dựa trên kết quả đã filter
@@ -201,7 +223,7 @@ const handleImageError = (e) => {
 // Xem chi tiết sách
 const viewDetail = (book) => {
   console.log('View detail:', book)
-  alert('Chức năng xem chi tiết đang được phát triển')
+  router.push(`/home/book/${book.MASACH}`)
 }
 
 // Thêm vào giỏ hàng
@@ -549,5 +571,31 @@ onMounted(() => {
 
 .vs-pagination a i {
   font-size: 16px;
+}
+
+/* Search Results Header */
+.search-results-header {
+  background-color: white;
+  padding: 25px 30px;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  margin-bottom: 30px;
+}
+
+.search-results-header h3 {
+  font-size: 24px;
+  font-weight: 600;
+  color: #2c3e50;
+  margin-bottom: 8px;
+}
+
+.search-results-header .search-term {
+  color: #d17057;
+  font-weight: 700;
+}
+
+.search-results-header p {
+  margin: 0;
+  font-size: 15px;
 }
 </style>

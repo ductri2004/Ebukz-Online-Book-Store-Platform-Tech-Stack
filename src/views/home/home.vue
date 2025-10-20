@@ -141,13 +141,12 @@
       
       <!-- Category Grid Component -->
       <Category @category-selected="handleCategorySelected" />
-
       <!-- book-list -->
-      <BookList :selectedCategory="selectedCategoryId" />
+      <BookList :selectedCategory="selectedCategoryId" style="margin-top: -20px;"/>
 
-      <div class="text-center">
+      <!-- <div class="text-center">
         <a class="vs-btn wow animate__flipInX" data-wow-delay="0.40s" href="shop.html">View More</a>
-      </div>
+      </div> -->
     </div>
   </section>
   <!-- Top Categories End -->
