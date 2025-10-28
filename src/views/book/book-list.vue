@@ -2,27 +2,46 @@
   <div class="mt-50">
     <!-- Search Results Header -->
     <div v-if="searchQuery" class="search-results-header mb-4">
-      <h3>Kết quả tìm kiếm cho: <span class="search-term">"{{ searchQuery }}"</span></h3>
+      <h3>
+        Kết quả tìm kiếm cho:
+        <span class="search-term">"{{ searchQuery }}"</span>
+      </h3>
       <p class="text-muted">Tìm thấy {{ books.length }} quyển sách</p>
     </div>
-    
+
     <div class="row gy-30 mb-40">
-      <div 
-        v-for="book in paginatedBooks" 
-        :key="book.MASACH" 
+      <div
+        v-for="book in paginatedBooks"
+        :key="book.MASACH"
         class="col-xl-6 col-lg-6 col-md-12"
       >
         <div class="product-card-horizontal">
           <!-- Phần ảnh bên trái -->
           <div class="product-img-wrapper">
             <div class="product-img">
-              <img 
-                :src="book.URLSACH || book.ANHSACH || '@/assets/img/product/product-img-2-1.jpg'" 
+              <img
+                :src="
+                  book.URLSACH ||
+                  book.ANHSACH ||
+                  '@/assets/img/product/product-img-2-1.jpg'
+                "
                 alt="product image"
-              >
+              />
               <div class="product-btns">
-                <a href="#" class="icon-btn wishlist" @click.prevent="toggleWishlist(book)" :class="{ active: isWished(book.MASACH) }" :title="isWished(book.MASACH) ? 'Bỏ yêu thích' : 'Thêm yêu thích'">
-                  <i :class="isWished(book.MASACH) ? 'fas fa-heart' : 'far fa-heart'"></i>
+                <a
+                  href="#"
+                  class="icon-btn wishlist"
+                  @click.prevent="toggleWishlist(book)"
+                  :class="{ active: isWished(book.MASACH) }"
+                  :title="
+                    isWished(book.MASACH) ? 'Bỏ yêu thích' : 'Thêm yêu thích'
+                  "
+                >
+                  <i
+                    :class="
+                      isWished(book.MASACH) ? 'fas fa-heart' : 'far fa-heart'
+                    "
+                  ></i>
                 </a>
               </div>
               <ul class="post-box" v-if="book.ISHOT || book.DISCOUNT">
@@ -41,16 +60,24 @@
               <i class="fa-solid fa-star"></i>
               <i class="fa-solid fa-star"></i>
             </div>
-            <span class="product-author"><strong>By:</strong> {{ book.TACGIA || 'Unknown' }}</span>
+            <span class="product-author"
+              ><strong>By:</strong> {{ book.TACGIA || "Unknown" }}</span
+            >
             <h2 class="product-title">
-              <a href="#" @click.prevent="viewDetail(book)">{{ book.TENSACH }}</a>
+              <a href="#" @click.prevent="viewDetail(book)">{{
+                book.TENSACH
+              }}</a>
             </h2>
             <ul class="price-list">
-              <li v-if="book.GIAGOC && book.GIAGOC > book.GIATIEN"><del>{{ formatPrice(book.GIAGOC) }}</del></li>
+              <li v-if="book.GIAGOC && book.GIAGOC > book.GIATIEN">
+                <del>{{ formatPrice(book.GIAGOC) }}</del>
+              </li>
               <li>{{ formatPrice(book.GIATIEN) }}</li>
             </ul>
             <div class="product-btn">
-              <a class="vs-btn" href="#" @click.prevent="handleAddToCart(book)">Add To Cart</a>
+              <a class="vs-btn" href="#" @click.prevent="handleAddToCart(book)"
+                >Add To Cart</a
+              >
             </div>
           </div>
         </div>
@@ -61,21 +88,29 @@
     <div class="vs-pagination pt-30" v-if="totalPages > 1">
       <ul>
         <li>
-          <a href="#" @click.prevent="goToPage(currentPage - 1)" :class="{ 'disabled': currentPage === 1 }">
+          <a
+            href="#"
+            @click.prevent="goToPage(currentPage - 1)"
+            :class="{ disabled: currentPage === 1 }"
+          >
             <i class="far fa-angle-left"></i>
           </a>
         </li>
         <li v-for="page in displayPages" :key="page">
-          <a 
-            href="#" 
-            @click.prevent="goToPage(page)" 
-            :class="{ 'active': page === currentPage }"
+          <a
+            href="#"
+            @click.prevent="goToPage(page)"
+            :class="{ active: page === currentPage }"
           >
             {{ page }}
           </a>
         </li>
         <li>
-          <a href="#" @click.prevent="goToPage(currentPage + 1)" :class="{ 'disabled': currentPage === totalPages }">
+          <a
+            href="#"
+            @click.prevent="goToPage(currentPage + 1)"
+            :class="{ disabled: currentPage === totalPages }"
+          >
             <i class="far fa-angle-right"></i>
           </a>
         </li>
@@ -85,83 +120,89 @@
 </template>
 
 <script setup>
-import { ref, onMounted, watch, computed } from 'vue'
-import { useRouter, useRoute } from 'vue-router'
-import { listBook } from '@/api/book'
-import { addToCart } from '@/api/cart'
-import { toggleWishlist as toggleWishlistApi, getWishlistIds } from '@/api/wishlist'
-import { on as onEvent } from '@/utils/eventBus'
-import { ElNotification } from 'element-plus'
+import { ref, onMounted, watch, computed } from "vue";
+import { useRouter, useRoute } from "vue-router";
+import { listBook } from "@/api/book";
+import { addToCart } from "@/api/cart";
+import {
+  toggleWishlist as toggleWishlistApi,
+  getWishlistIds,
+} from "@/api/wishlist";
+import { on as onEvent } from "@/utils/eventBus";
+import { ElNotification } from "element-plus";
 
-const router = useRouter()
-const route = useRoute()
+const router = useRouter();
+const route = useRoute();
 
 // Nhận props từ component cha
 const props = defineProps({
   selectedCategory: {
     type: Number,
-    default: null
-  }
-})
+    default: null,
+  },
+});
 
-const allBooks = ref([]) // Lưu toàn bộ sách
-const currentPage = ref(1) // Trang hiện tại cho phân trang frontend
-const perPage = 4 // Số sách mỗi trang
-const searchQuery = computed(() => route.query.search || '')
+const allBooks = ref([]); // Lưu toàn bộ sách
+const currentPage = ref(1); // Trang hiện tại cho phân trang frontend
+const perPage = 4; // Số sách mỗi trang
+const searchQuery = computed(() => route.query.search || "");
 
 // Computed: Filter sách theo category VÀ search query
 const books = computed(() => {
-  let filtered = allBooks.value
-  
+  let filtered = allBooks.value;
+
   // Filter theo category nếu có
   if (props.selectedCategory) {
-    filtered = filtered.filter(book => book.MADANHMUC === props.selectedCategory)
+    filtered = filtered.filter(
+      (book) => book.MADANHMUC === props.selectedCategory
+    );
   }
-  
+
   // Filter theo search query nếu có
   if (searchQuery.value) {
-    const query = searchQuery.value.toLowerCase()
-    filtered = filtered.filter(book => 
-      book.TENSACH?.toLowerCase().includes(query) ||
-      book.TACGIA?.toLowerCase().includes(query) ||
-      book.MOTA?.toLowerCase().includes(query)
-    )
+    const query = searchQuery.value.toLowerCase();
+    filtered = filtered.filter(
+      (book) =>
+        book.TENSACH?.toLowerCase().includes(query) ||
+        book.TACGIA?.toLowerCase().includes(query) ||
+        book.MOTA?.toLowerCase().includes(query)
+    );
   }
-  
-  return filtered
-})
+
+  return filtered;
+});
 
 // Computed: Tổng số trang dựa trên kết quả đã filter
 const totalPages = computed(() => {
-  return Math.ceil(books.value.length / perPage)
-})
+  return Math.ceil(books.value.length / perPage);
+});
 
 // Computed: Sách hiển thị ở trang hiện tại (sau khi filter)
 const paginatedBooks = computed(() => {
-  const start = (currentPage.value - 1) * perPage
-  const end = start + perPage
-  return books.value.slice(start, end)
-})
+  const start = (currentPage.value - 1) * perPage;
+  const end = start + perPage;
+  return books.value.slice(start, end);
+});
 
 // Computed: Các số trang hiển thị trong pagination
 const displayPages = computed(() => {
-  const pages = []
-  const maxDisplay = 5 // Số trang tối đa hiển thị
-  
-  let start = Math.max(1, currentPage.value - Math.floor(maxDisplay / 2))
-  let end = Math.min(totalPages.value, start + maxDisplay - 1)
-  
+  const pages = [];
+  const maxDisplay = 5; // Số trang tối đa hiển thị
+
+  let start = Math.max(1, currentPage.value - Math.floor(maxDisplay / 2));
+  let end = Math.min(totalPages.value, start + maxDisplay - 1);
+
   // Điều chỉnh lại start nếu end đã chạm giới hạn
   if (end - start < maxDisplay - 1) {
-    start = Math.max(1, end - maxDisplay + 1)
+    start = Math.max(1, end - maxDisplay + 1);
   }
-  
+
   for (let i = start; i <= end; i++) {
-    pages.push(i)
+    pages.push(i);
   }
-  
-  return pages
-})
+
+  return pages;
+});
 
 // Lấy toàn bộ danh sách sách từ API (GIỐNG NHƯ CŨ)
 const fetchBooks = async () => {
@@ -169,62 +210,66 @@ const fetchBooks = async () => {
     const params = {
       page: 1,
       per_page: 100, // Lấy nhiều sách để có đủ data filter
-    }
-    
-    const response = await listBook(params)
-    
-    console.log('BookList API Response:', response)
+    };
+
+    const response = await listBook(params);
+
+    console.log("BookList API Response:", response);
 
     // API trả về cấu trúc pagination Laravel: { data: [...], total, per_page, ... }
     if (response?.data) {
-      allBooks.value = Array.isArray(response.data) ? response.data : []
+      allBooks.value = Array.isArray(response.data) ? response.data : [];
     } else if (Array.isArray(response)) {
-      allBooks.value = response
+      allBooks.value = response;
     } else {
-      allBooks.value = []
+      allBooks.value = [];
     }
-    
-    console.log('All books loaded:', allBooks.value.length)
+
+    console.log("All books loaded:", allBooks.value.length);
   } catch (error) {
-    console.error('Error fetching books:', error)
-    allBooks.value = []
+    console.error("Error fetching books:", error);
+    allBooks.value = [];
   }
-}
+};
 
 // Hàm chuyển trang
 const goToPage = (page) => {
   if (page < 1 || page > totalPages.value || page === currentPage.value) {
-    return
+    return;
   }
-  currentPage.value = page
-}
+  currentPage.value = page;
+};
 
 // Watch selectedCategory để log và RESET về trang 1
-watch(() => props.selectedCategory, (newCategoryId) => {
-  console.log('Category changed to:', newCategoryId)
-  console.log('Filtered books count:', books.value.length)
-  // Reset về trang 1 khi đổi category
-  currentPage.value = 1
-}, { immediate: false })
+watch(
+  () => props.selectedCategory,
+  (newCategoryId) => {
+    console.log("Category changed to:", newCategoryId);
+    console.log("Filtered books count:", books.value.length);
+    // Reset về trang 1 khi đổi category
+    currentPage.value = 1;
+  },
+  { immediate: false }
+);
 
 // Format giá tiền
 const formatPrice = (price) => {
-  return new Intl.NumberFormat('vi-VN', {
-    style: 'currency',
-    currency: 'VND',
-  }).format(price)
-}
+  return new Intl.NumberFormat("vi-VN", {
+    style: "currency",
+    currency: "VND",
+  }).format(price);
+};
 
 // Xử lý lỗi hình ảnh
 const handleImageError = (e) => {
-  e.target.src = '/img/product/default.jpg'
-}
+  e.target.src = "/img/product/default.jpg";
+};
 
 // Xem chi tiết sách
 const viewDetail = (book) => {
-  console.log('View detail:', book)
-  router.push(`/home/book/${book.MASACH}`)
-}
+  console.log("View detail:", book);
+  router.push(`/home/book/${book.MASACH}`);
+};
 
 // Thêm vào giỏ hàng
 const handleAddToCart = (book) => {
@@ -236,36 +281,60 @@ const handleAddToCart = (book) => {
       GIATIEN: book.GIATIEN,
       URLSACH: book.URLSACH ?? book.ANHSACH,
       SOLUONG: 1,
-    })
-    try { ElNotification({ title: 'Success', message: `Đã thêm vào giỏ: ${book.TENSACH}`, type: 'success' }) } catch (e) {}
+    });
+    try {
+      ElNotification({
+        title: "Success",
+        message: `Đã thêm vào giỏ: ${book.TENSACH}`,
+        type: "success",
+      });
+    } catch (e) {}
   } catch (error) {
-    console.error('Error adding to cart:', error)
-    try { ElNotification({ title: 'Error', message: 'Có lỗi khi thêm vào giỏ hàng', type: 'error' }) } catch (e) {}
+    console.error("Error adding to cart:", error);
+    try {
+      ElNotification({
+        title: "Error",
+        message: "Có lỗi khi thêm vào giỏ hàng",
+        type: "error",
+      });
+    } catch (e) {}
   }
-}
+};
 
 // Wishlist state
-const wishlistIds = ref(getWishlistIds())
-function isWished(id) { return wishlistIds.value.has(id) }
+const wishlistIds = ref(getWishlistIds());
+function isWished(id) {
+  return wishlistIds.value.has(id);
+}
 function toggleWishlist(book) {
   toggleWishlistApi({
     MASACH: book.MASACH,
     TENSACH: book.TENSACH,
     GIATIEN: book.GIATIEN,
     URLSACH: book.URLSACH ?? book.ANHSACH,
-  })
-  wishlistIds.value = getWishlistIds()
+  });
+  wishlistIds.value = getWishlistIds();
   try {
-    const wished = wishlistIds.value.has(book.MASACH)
-    ElNotification({ title: 'Success', message: wished ? `Đã thêm vào yêu thích: ${book.TENSACH}` : `Đã bỏ khỏi yêu thích: ${book.TENSACH}`, type: 'success' })
+    const wished = wishlistIds.value.has(book.MASACH);
+    ElNotification({
+      title: "Success",
+      message: wished
+        ? `Đã thêm vào yêu thích: ${book.TENSACH}`
+        : `Đã bỏ khỏi yêu thích: ${book.TENSACH}`,
+      type: "success",
+    });
   } catch (e) {}
 }
 
 onMounted(() => {
   // Load toàn bộ sách một lần
-  fetchBooks()
-  try { onEvent('wishlist-changed', () => { wishlistIds.value = getWishlistIds() }) } catch (e) {}
-})
+  fetchBooks();
+  try {
+    onEvent("wishlist-changed", () => {
+      wishlistIds.value = getWishlistIds();
+    });
+  } catch (e) {}
+});
 </script>
 
 <style scoped>
@@ -498,11 +567,11 @@ onMounted(() => {
   .product-card-horizontal {
     flex-direction: column;
   }
-  
+
   .product-img-wrapper {
     width: 100%;
   }
-  
+
   .product-img {
     width: 100%;
     height: 400px;
