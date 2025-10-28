@@ -1,5 +1,5 @@
 // src/api/cart.js
-import { emit as emitEvent } from '@/utils/eventBus'
+import { emit as emitEvent } from "@/utils/eventBus";
 
 export function getCart() {
   try {
@@ -37,7 +37,7 @@ export function saveCart(cart) {
     // notify other parts of the app that cart changed
     try {
       // notify other parts of the app that cart changed via event bus
-      if (typeof emitEvent === 'function') emitEvent('cart-changed', toSave)
+      if (typeof emitEvent === "function") emitEvent("cart-changed", toSave);
     } catch (e) {
       // ignore
     }
@@ -103,57 +103,69 @@ export function removeFromCart(masach) {
 // Discount helpers: store the applied discount code separately from items
 export function getCartDiscount() {
   try {
-    const s = localStorage.getItem('cart_discount')
-    if (!s) return ''
-    return String(s || '')
+    const s = localStorage.getItem("cart_discount");
+    if (!s) return "";
+    return String(s || "");
   } catch (e) {
-    return ''
+    return "";
   }
 }
 
 export function setCartDiscount(code) {
   try {
-    if (code == null || code === '') {
-      localStorage.removeItem('cart_discount')
+    if (code == null || code === "") {
+      localStorage.removeItem("cart_discount");
     } else {
-      localStorage.setItem('cart_discount', String(code))
+      localStorage.setItem("cart_discount", String(code));
     }
     // also emit cart-changed so UI updates
-    try { if (typeof emitEvent === 'function') emitEvent('cart-changed') } catch (e) {}
+    try {
+      if (typeof emitEvent === "function") emitEvent("cart-changed");
+    } catch (e) {}
   } catch (e) {
-    console.warn('setCartDiscount failed', e)
+    console.warn("setCartDiscount failed", e);
   }
 }
 
 export function clearCartDiscount() {
-  try { localStorage.removeItem('cart_discount') } catch (e) {}
-  try { if (typeof emitEvent === 'function') emitEvent('cart-changed') } catch (e) {}
+  try {
+    localStorage.removeItem("cart_discount");
+  } catch (e) {}
+  try {
+    if (typeof emitEvent === "function") emitEvent("cart-changed");
+  } catch (e) {}
 }
 
 export function getCartDiscountDetail() {
   try {
-    const s = localStorage.getItem('cart_discount_detail')
-    if (!s) return null
-    return JSON.parse(s)
+    const s = localStorage.getItem("cart_discount_detail");
+    if (!s) return null;
+    return JSON.parse(s);
   } catch (e) {
-    return null
+    return null;
   }
 }
 
 export function setCartDiscountDetail(detail) {
   try {
     if (!detail) {
-      localStorage.removeItem('cart_discount_detail')
+      localStorage.removeItem("cart_discount_detail");
     } else {
-      localStorage.setItem('cart_discount_detail', JSON.stringify(detail))
+      localStorage.setItem("cart_discount_detail", JSON.stringify(detail));
     }
-    try { if (typeof emitEvent === 'function') emitEvent('cart-changed') } catch (e) {}
+    try {
+      if (typeof emitEvent === "function") emitEvent("cart-changed");
+    } catch (e) {}
   } catch (e) {
-    console.warn('setCartDiscountDetail failed', e)
+    console.warn("setCartDiscountDetail failed", e);
   }
 }
 
 export function clearCartDiscountDetail() {
-  try { localStorage.removeItem('cart_discount_detail') } catch (e) {}
-  try { if (typeof emitEvent === 'function') emitEvent('cart-changed') } catch (e) {}
+  try {
+    localStorage.removeItem("cart_discount_detail");
+  } catch (e) {}
+  try {
+    if (typeof emitEvent === "function") emitEvent("cart-changed");
+  } catch (e) {}
 }

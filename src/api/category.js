@@ -6,3 +6,10 @@ export function getCategory() {
     method: 'get',
   })
 }
+
+export function getCategoryById(id) {
+  return request({
+    url: `/categories/${id}`,
+    method: 'get',
+  })
+}

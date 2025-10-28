@@ -30,11 +30,20 @@ const routes = [
         component: () => import("@/views/book/book-list.vue"),
       },
       {
+        path: "book/:id",
+        name: "book-detail",
+        component: () => import("@/views/book/book-details.vue"),
+      },
+      {
         path: "wishlist",
         name: "wishlist",
         component: () => import("@/views/wishlist/wishlist.vue"),
       },
-      
+      {
+        path: "profile",
+        name: "profile",
+        component: () => import("@/views/user/profile.vue"),
+      },
     ],
   },
   {
@@ -51,7 +60,7 @@ const routes = [
     path: "/reset-password",
     name: "reset-password",
     component: () => import("@/views/auth/reset-password.vue"),
-  }, 
+  },
   {
     path: "/admin",
     name: "admin",
@@ -86,9 +95,9 @@ const router = createRouter({
   routes,
   // always scroll to top when navigating pages within the site
   scrollBehavior(to, from, savedPosition) {
-    if (savedPosition) return savedPosition
+    if (savedPosition) return savedPosition;
     // Force to top-left; delay not necessary in history mode
-    return { left: 0, top: 0, behavior: 'auto' }
+    return { left: 0, top: 0, behavior: "auto" };
   },
 });
 router.beforeEach((to, from, next) => {

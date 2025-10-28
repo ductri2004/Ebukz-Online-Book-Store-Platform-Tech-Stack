@@ -2,10 +2,26 @@
   <section class="romance-layout1 space-top">
     <div class="container space-bottom position-relative">
       <div class="title-area2 animation-style1 title-anime">
-        <h2 class="sec-title title-anime__title">{{ title }}</h2>
+        <h2 class="sec-title title-anime__title">
+          {{ title }}
+        </h2>
         <a class="vs-btn wow animate__flipInX" data-wow-delay="0.70s" :href="viewMoreLink">View More</a>
       </div>
-      <div class="row g-4">
+      
+      <!-- Loading State -->
+      <div v-if="loading" class="text-center py-5">
+        <div class="spinner-border text-primary" role="status">
+          <span class="visually-hidden">Đang tải...</span>
+        </div>
+      </div>
+      
+      <!-- No Books -->
+      <div v-else-if="books.length === 0" class="text-center py-5">
+        <p class="text-muted">Không có sách trong danh mục này</p>
+      </div>
+      
+      <!-- Books Grid -->
+      <div v-else class="row g-4">
         <div 
           v-for="(book, index) in displayBooks" 
           :key="book.MASACH"
@@ -17,7 +33,7 @@
           >
             <div class="product-img">
               <img 
-                :src="book.URLSACH || book.ANHSACH" 
+                :src="getBookImage(book)"
                 :alt="book.TENSACH"
                 @error="handleImageError"
               >
@@ -60,12 +76,15 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted } from 'vue'
+import { ref, computed, onMounted, watch } from 'vue'
+import { useRouter } from 'vue-router'
 import { listBook } from '@/api/book'
 import { addToCart } from '@/api/cart'
 import { toggleWishlist as toggleWishlistApi, getWishlistIds } from '@/api/wishlist'
 import { on as onEvent } from '@/utils/eventBus'
 import { ElNotification } from 'element-plus'
+
+const router = useRouter()
 
 // Props
 const props = defineProps({
@@ -87,38 +106,69 @@ const props = defineProps({
   }
 })
 
-const allBooks = ref([])
+const loading = ref(false)
+const books = ref([])
 
-// Computed: Filter và giới hạn số lượng sách hiển thị
+// Computed: Lấy danh sách sách và giới hạn số lượng
 const displayBooks = computed(() => {
-  const filtered = allBooks.value.filter(
-    book => book.MADANHMUC === props.categoryId
-  )
-  return filtered.slice(0, props.limit)
+  if (!books.value || books.value.length === 0) {
+    return []
+  }
+  return books.value.slice(0, props.limit)
 })
 
-// Fetch toàn bộ sách
+// Lấy danh sách sách theo category (tương tự logic trong category.vue)
 const fetchBooks = async () => {
+  loading.value = true
+  console.log('=== Fetching books for category ID:', props.categoryId, '===')
+  
   try {
-    const response = await listBook({
+    const params = {
+      MADANHMUC: props.categoryId,
       page: 1,
-      per_page: 100, // Lấy nhiều để đủ data filter
-    })
-    
-    if (response?.data) {
-      allBooks.value = Array.isArray(response.data) ? response.data : []
-    } else if (Array.isArray(response)) {
-      allBooks.value = response
-    } else {
-      allBooks.value = []
+      per_page: 100, // Lấy nhiều để có đủ data
     }
+
+    console.log('API params:', params)
+    const response = await listBook(params)
+
+    console.log('Books API Response for category', props.categoryId, ':', response)
+
+    // Xử lý response
+    let allBooks = []
+    if (response?.data) {
+      allBooks = Array.isArray(response.data) ? response.data : []
+    } else if (Array.isArray(response)) {
+      allBooks = response
+    } else {
+      allBooks = []
+    }
+
+    // ⚠️ FILTER Ở FRONTEND vì backend chưa hỗ trợ filter theo MADANHMUC
+    // TODO: Nên sửa backend để filter ở server side cho hiệu quả hơn
+    books.value = allBooks.filter(book => book.MADANHMUC === props.categoryId)
+
+    console.log(`✅ Total books from API: ${allBooks.length}`)
+    console.log(`✅ Filtered books for category ${props.categoryId}: ${books.value.length} (${props.title})`)
     
-    console.log(`Books for category ${props.categoryId}:`, displayBooks.value.length)
+    if (books.value.length > 0) {
+      console.log('Sample book:', books.value[0])
+    } else {
+      console.warn(`⚠️ No books found for category ${props.categoryId}`)
+    }
   } catch (error) {
-    console.error('Error fetching books:', error)
-    allBooks.value = []
+    console.error('❌ Error fetching books:', error)
+    books.value = []
+  } finally {
+    loading.value = false
   }
 }
+
+// Watch categoryId changes để refetch
+watch(() => props.categoryId, (newId, oldId) => {
+  console.log(`Category changed from ${oldId} to ${newId}`)
+  fetchBooks()
+})
 
 // Format giá tiền
 const formatPrice = (price) => {
@@ -128,15 +178,35 @@ const formatPrice = (price) => {
   }).format(price)
 }
 
+// Get book image with proper path handling (giống book-list.vue)
+const getBookImage = (book) => {
+  const img = book.URLSACH || book.ANHSACH
+  if (!img) return '/src/assets/img/product/default.jpg'
+  
+  // If already a full URL, return as is
+  if (img.startsWith('http://') || img.startsWith('https://')) {
+    return img
+  }
+  
+  // If it's a path, ensure it starts with /uploads/
+  if (img.startsWith('/uploads/')) {
+    return img
+  }
+  
+  // Otherwise prepend /uploads/book/
+  return `/uploads/book/${img.replace(/^\/+/, '')}`
+}
+
 // Xử lý lỗi hình ảnh
 const handleImageError = (e) => {
+  console.log('Image error:', e.target.src)
   e.target.src = '/src/assets/img/product/default.jpg'
 }
 
 // Xem chi tiết sách
 const viewDetail = (book) => {
   console.log('View detail:', book)
-  alert('Chức năng xem chi tiết đang được phát triển')
+  router.push(`/home/book/${book.MASACH}`)
 }
 
 // Thêm vào giỏ hàng
@@ -149,16 +219,32 @@ const handleAddToCart = (book) => {
       URLSACH: book.URLSACH ?? book.ANHSACH,
       SOLUONG: 1,
     })
-    try { ElNotification({ title: 'Success', message: `Đã thêm vào giỏ: ${book.TENSACH}`, type: 'success' }) } catch (e) {}
+    try { 
+      ElNotification({ 
+        title: 'Success', 
+        message: `Đã thêm vào giỏ: ${book.TENSACH}`, 
+        type: 'success' 
+      }) 
+    } catch (e) {}
   } catch (error) {
     console.error('Error adding to cart:', error)
-    try { ElNotification({ title: 'Error', message: 'Có lỗi khi thêm vào giỏ hàng', type: 'error' }) } catch (e) {}
+    try { 
+      ElNotification({ 
+        title: 'Error', 
+        message: 'Có lỗi khi thêm vào giỏ hàng', 
+        type: 'error' 
+      }) 
+    } catch (e) {}
   }
 }
 
 // Wishlist reactive ids for current view
 const wishlistIds = ref(getWishlistIds())
-function isWished(id) { return wishlistIds.value.has(id) }
+
+function isWished(id) { 
+  return wishlistIds.value.has(id) 
+}
+
 function toggleWishlist(book) {
   toggleWishlistApi({
     MASACH: book.MASACH,
@@ -171,15 +257,22 @@ function toggleWishlist(book) {
     const wished = wishlistIds.value.has(book.MASACH)
     ElNotification({
       title: 'Success',
-      message: wished ? `Đã thêm vào yêu thích: ${book.TENSACH}` : `Đã bỏ khỏi yêu thích: ${book.TENSACH}`,
+      message: wished 
+        ? `Đã thêm vào yêu thích: ${book.TENSACH}` 
+        : `Đã bỏ khỏi yêu thích: ${book.TENSACH}`,
       type: 'success'
     })
   } catch (e) {}
 }
 
 onMounted(() => {
+  console.log('CategoryBooks component mounted with ID:', props.categoryId)
   fetchBooks()
-  try { onEvent('wishlist-changed', () => { wishlistIds.value = getWishlistIds() }) } catch (e) {}
+  try { 
+    onEvent('wishlist-changed', () => { 
+      wishlistIds.value = getWishlistIds() 
+    }) 
+  } catch (e) {}
 })
 </script>
 
@@ -191,4 +284,25 @@ onMounted(() => {
   color: #fff;
 }
 .icon-btn.wishlist.active i { color: #fff; }
+
+/* Loading spinner */
+.spinner-border {
+  width: 3rem;
+  height: 3rem;
+  border-width: 0.3em;
+}
+
+.text-primary {
+  color: #d17057 !important;
+}
+
+.text-muted {
+  color: #6c757d !important;
+  font-size: 16px;
+}
+
+.py-5 {
+  padding-top: 3rem !important;
+  padding-bottom: 3rem !important;
+}
 </style>
