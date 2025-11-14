@@ -78,6 +78,11 @@ const routes = [
         component: () => import("@/views/admin/order/admin-order.vue"),
       },
       {
+        path: "offline-order",
+        name: "admin-offline-order",
+        component: () => import("@/views/admin/order/offline-order.vue"),
+      },
+      {
         path: "report",
         name: "admin-report",
         component: () => import("@/views/admin/report/admin-report.vue"),
