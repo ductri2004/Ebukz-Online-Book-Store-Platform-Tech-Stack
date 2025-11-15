@@ -5,4 +5,9 @@ export async function createOrder(payload) {
   return request({ url: '/order', method: 'post', data: payload })
 }
 
-export default { createOrder }
+// createOfflineOrder: admin creates walk-in order with optional customer email context
+export async function createOfflineOrder(payload) {
+  return request({ url: '/admin/orders/offline', method: 'post', data: payload })
+}
+
+export default { createOrder, createOfflineOrder }

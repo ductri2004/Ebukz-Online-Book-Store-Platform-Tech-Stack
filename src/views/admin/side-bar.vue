@@ -10,6 +10,10 @@
                 <i class="fa-solid fa-clipboard-list"></i>
                 <span>Quản lý đơn hàng</span>
             </router-link>
+            <router-link to="/admin/offline-order" class=" rounded px-4 py-2 flex gap-3 items-center cursor-pointer" :class="{'text-white bg-gray-700': selectedMenu === 'offline'}" @click="selectedMenu = 'offline'">
+                <i class="fa-solid fa-cart-plus"></i>
+                <span>Tạo đơn offline</span>
+            </router-link>
             <router-link to="/admin/book" class=" rounded px-4 py-2 flex gap-3 items-center cursor-pointer" :class="{'text-white bg-gray-700': selectedMenu === 'books'}" @click="selectedMenu = 'books'">
                 <i class="fa-solid fa-book"></i>
                 <span>Quản lý sách</span>
@@ -27,7 +31,24 @@
 </template>
 
 <script setup>
-import { ref } from 'vue';
+import { ref, watch } from 'vue';
+import { useRoute } from 'vue-router';
 
-const selectedMenu = ref('dashboard');
+const menuKeyByPath = {
+    '/admin/order': 'dashboard',
+    '/admin/offline-order': 'offline',
+    '/admin/book': 'books',
+    '/admin/report': 'reports',
+    '/admin/warehouse': 'warehouse'
+};
+
+const route = useRoute();
+const selectedMenu = ref(menuKeyByPath[route.path] || 'dashboard');
+
+watch(
+    () => route.path,
+    (newPath) => {
+        selectedMenu.value = menuKeyByPath[newPath] || 'dashboard';
+    }
+);
 </script>
