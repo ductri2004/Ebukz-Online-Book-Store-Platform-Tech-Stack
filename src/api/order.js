@@ -1,8 +1,25 @@
 import request from './request'
 
-// createOrder: send order payload to backend and return response.data (uses request interceptors)
-export async function createOrder(payload) {
+// 1. Lấy danh sách đơn hàng có phân trang (Cần cho admin-order.vue)
+export function listOrders(params) {
+    return request({
+        url: '/orders', 
+        method: 'get',
+        params 
+    });
+}
+
+// 2. Lấy chi tiết đơn hàng (Cần cho admin-order.vue)
+export function getOrderDetail(id) {
+    return request({
+        url: `/orders/${id}`, 
+        method: 'get'
+    });
+}
+
+// 3. Tạo đơn hàng (Đã có, dùng cho phía người dùng)
+export function createOrder(payload) {
   return request({ url: '/order', method: 'post', data: payload })
 }
 
-export default { createOrder }
+export default { createOrder, listOrders, getOrderDetail }
