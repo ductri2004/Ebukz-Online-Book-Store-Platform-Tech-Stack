@@ -21,5 +21,9 @@ export function getOrderDetail(id) {
 export function createOrder(payload) {
   return request({ url: '/order', method: 'post', data: payload })
 }
+// 4. Tạo đơn hàng offline (Cần cho admin-order.vue)
+export async function createOfflineOrder(payload) {
+  return request({ url: '/admin/orders/offline', method: 'post', data: payload })
+}
 
-export default { createOrder, listOrders, getOrderDetail }
+export default { createOrder, createOfflineOrder,listOrders, getOrderDetail }

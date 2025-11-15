@@ -110,3 +110,13 @@ onMounted(() => {
 <style scoped>
 /* Có thể thêm style tùy chỉnh nếu cần */
 </style>
+<template>
+    <section class="space-y-4">
+        <h1 class="text-2xl font-semibold">Quản lý đơn hàng</h1>
+        <el-empty description="Tính năng đang được phát triển" />
+    </section>
+</template>
+<script setup>
+
+</script>
+
