@@ -524,7 +524,13 @@
                         <span class="amount">{{ formatPrice(Math.max(0, subtotal - (appliedDiscountDetail.amount || 0))) }}</span>
                       </p>
                       <p class="buttons">
+<<<<<<< HEAD
                         <a href="#" class="vs-btn" @click.prevent="goToCart">View cart</a>
+=======
+                        <a href="cart.html" class="vs-btn">View cart</a>
+                        <a href="orders" class="vs-btn order-history">Lịch sử đơn hàng</a>
+                        <a href="checkout.html" class="vs-btn checkout">Checkout</a>
+>>>>>>> 35b2be84c3c4c6ddd95bdd6b4eaf38702101687d
                       </p>
                     </div>
                   </div>

@@ -1,0 +1,137 @@
+
+/*Order CSS*/
+
+:root {
+  --brand: #cc6a5d;
+  --brand-700: #c2554b;
+  --ink: #1f2d3d;
+  --muted: #8a97a6;
+  --bg-soft: #fff4f1;
+}
+
+/* Trang trắng, hero cam */
+.page-wrap {
+  background: #BD7579;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* HERO */
+.hero {
+  width: 100%;
+  background: linear-gradient(180deg,#D16655);
+  color: #fff;
+  text-align: center;
+  padding: 42px 20px 34px;
+  border-radius: 0 0 40px 40px;
+  box-shadow: 0 4px 10px rgba(0,0,0,.08);
+}
+.hero__title {
+  font-size: 34px;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+.hero__subtitle {
+  font-size: 16px;
+  opacity: .95;
+}
+
+/* CARD CHÍNH */
+.container {
+  max-width: 1100px;
+  width: 95%;
+  background: #fff;
+  margin-top: 24px;
+  padding: 24px;
+  border-radius: 16px;
+  box-shadow: 0 3px 8px rgba(0,0,0,.06);
+}
+
+/* TOOLBAR */
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.pill-group {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+  width: 100%;
+}
+.pill {
+  color: #1f2d3d !important;
+  background: #fff;
+  border: 1px solid #d9a298;
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Trạng thái đang chọn */
+.pill--active {
+  background: #cc6a5d !important;
+  color: #fff !important;
+  border-color: #cc6a5d !important;
+}
+
+.pill:hover {
+  border-color: #cc6a5d;
+  color: #cc6a5d;
+  background: #fff;
+}
+
+.right {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+.per select {
+  border: 1px solid #e8e8e8;
+  padding: 6px 8px;
+  border-radius: 6px;
+}
+
+/* TABLE */
+.order-table :deep(.el-table__header th) {
+  background: #faf7f6;
+  color: var(--ink);
+  font-weight: 700;
+}
+.order-table :deep(.el-tag) {
+  border-radius: 999px;
+  font-weight: 500;
+}
+
+/* PAGINATION */
+.pagination {
+  margin-top: 16px;
+  display: flex;
+  justify-content: center;
+}
+
+/* DRAWER DETAIL */
+.detail-drawer :deep(.el-drawer__body) { padding: 0; }
+.drawer-head {
+  padding: 18px;
+  border-bottom: 1px solid #f2e6e3;
+  background: var(--bg-soft);
+  text-align: center;
+}
+.drawer-title { font-size: 22px; font-weight: 800; color: var(--ink); }
+.drawer-sub   { color: var(--muted); margin-top: 6px; }
+.p-4          { padding: 16px; }
+
+/* TOTAL BOX */
+.total-box { margin-top: 16px; border-top: 1px dashed #e8d9d6; padding-top: 10px; }
+.total-box .line  { display: flex; justify-content: space-between; padding: 6px 0; color: var(--ink); }
+.total-box .grand { font-size: 18px; font-weight: 800; color: var(--brand-700); }
+
+.mb-4 { margin-bottom: 16px; }
