@@ -11,3 +11,17 @@ export async function createOfflineOrder(payload) {
 }
 
 export default { createOrder, createOfflineOrder }
+export function getOrder(payload) {
+  return request({
+    url: '/order',
+    method: 'get',
+    params: payload
+  })
+}
+
+export function requestCancelOrder(id) {
+   return request({
+    url: `/order/${id}/cancel`,
+    method: 'get'
+  })
+}
