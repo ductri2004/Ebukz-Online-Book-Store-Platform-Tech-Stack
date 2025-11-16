@@ -56,10 +56,10 @@
         <div class="font-semibold text-gray-700">
           Đơn hàng #{{ item.MADONHANG }}
         </div>
-        <el-tag size="large" :round="false" :type="item.TRANGTHAI == 'processing' ? 'warning'
-          : item.TRANGTHAI == 'canceled' ? 'danger' : 'success'">
+        <el-tag size="large" :round="false" :type="item.TRANGTHAI == 'processing' ? 'primary'
+          : item.TRANGTHAI == 'canceled' ? 'danger' : item.TRANGTHAI == 'completed' ? 'success' : item.TRANGTHAI == 'cancel_requested' ? 'warning' : '' ">
           <span>
-            {{ item.TRANGTHAI == 'processing' ? 'Đang xử lý' : item.TRANGTHAI == 'canceled' ? 'Đã hủy' : 'Đã hoàn thành' }}
+            {{ item.TRANGTHAI == 'processing' ? 'Đang xử lý' : item.TRANGTHAI == 'canceled' ? 'Đã hủy' : item.TRANGTHAI == 'completed' ? 'Đã hoàn thành' : item.TRANGTHAI == 'cancel_requested' ? 'Đã yêu cầu hủy' : '' }}
           </span>
         </el-tag>
       </div>
@@ -85,12 +85,22 @@
 
       <!-- Tổng tiền -->
       <div class="flex justify-between items-center gap-2 px-5 py-4 bg-gray-50 border-t">
-        <el-button type="danger" v-if="item.TRANGTHAI == 'processing'" @click="handleCancelRequest(item.MADONHANG)">Yêu cầu hủy đơn</el-button>
+        <div  >
+          <el-button v-if="item.TRANGTHAI == 'processing'"  type="danger"@click="handleCancelRequest(item.MADONHANG)">Yêu cầu hủy đơn</el-button>
+        </div>
         <div>
-          <span class="text-gray-600">Thành tiền:</span>
-          <span class="text-xl font-bold text-red-600 ml-1">
-            {{ $filters.money(item.TONGTIEN) }}
-          </span>
+          <div class="flex">
+            <span class="text-gray-600 w-24 block">Giảm giá:</span>
+            <span class="text-xl font-bold ml-1">
+              {{ $filters.money(item.GIAMGIA) }}
+            </span>
+          </div>
+          <div class="flex">
+            <span class="text-gray-600  w-24 block">Thành tiền:</span>
+            <span class="text-xl font-bold text-red-600 ml-1">
+              {{ $filters.money(item.TONGTIEN) }}
+            </span>
+          </div>
         </div>
       </div>
     </div>
@@ -121,7 +131,7 @@
 <script setup>
 import { ref, onMounted, computed } from 'vue'
 import { getOrder, requestCancelOrder } from '@/api/order'
-import { ElMessage } from 'element-plus';
+import { ElMessage, ElMessageBox } from 'element-plus';
 
 const activeStatus = ref('all')
 const currentPage = ref(1);
@@ -184,12 +194,23 @@ const handleTabClick = (tab) => {
 }
 
 const handleCancelRequest = (id) => {
-  requestCancelOrder(id).then(() => {
-    orderList.value = []  
-    currentPage.value = 1
-    total.value = 0
-    ElMessage.success('Yêu cầu hủy đơn hàng thành công.')
-    getList()
+ElMessageBox.confirm(
+    'Bạn có chắc chắn muốn yêu cầu hủy đơn hàng này?',
+    'Xác nhận yêu cầu hủy',
+    {
+      confirmButtonText: 'Xác nhận',
+      cancelButtonText: 'Hủy',
+      type: 'warning',
+    }
+  ).then(() => {
+      requestCancelOrder(id).then(() => {
+      orderList.value = []  
+      currentPage.value = 1
+      total.value = 0
+      ElMessage.success('Yêu cầu hủy đơn hàng thành công.')
+      getList()
+    })
   })
+
 }
 </script>
