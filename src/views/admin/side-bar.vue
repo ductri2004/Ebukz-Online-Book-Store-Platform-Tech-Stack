@@ -22,10 +22,6 @@
                 <i class="fa-solid fa-chart-pie"></i>
                 <span>Báo cáo, thống kê</span>
             </router-link>
-            <router-link to="/admin/warehouse" class=" rounded px-4 py-2 flex gap-3 items-center cursor-pointer" :class="{'text-white bg-gray-700': selectedMenu === 'warehouse'}" @click="selectedMenu = 'warehouse'">
-                <i class="fa-solid fa-warehouse"></i>
-                <span>Kho hàng</span>
-            </router-link>
         </div>
     </section>
 </template>
