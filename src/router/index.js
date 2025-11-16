@@ -40,11 +40,6 @@ const routes = [
         name: "profile",
         component: () => import("@/views/user/profile.vue"),
       },
-      {
-        path: "order",
-        name: "order",
-        component: () => import("@/views/order/order.vue"),
-      },
     ],
   },
   {
