@@ -7,10 +7,6 @@ const routes = [
     redirect: "/home",
   },
   {
-    path: "/wishlist",
-    redirect: "/home/wishlist",
-  },
-  {
     path: "/home",
     component: () => import("@/views/home/home-layout.vue"),
     children: [

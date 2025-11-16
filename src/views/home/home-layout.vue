@@ -1,5 +1,6 @@
 <template>
     <HomeHeader class="py-5"></HomeHeader>
+    <div class="mt-50"></div>
     <router-view> </router-view>
     <HomeFooter ></HomeFooter>
 </template>
