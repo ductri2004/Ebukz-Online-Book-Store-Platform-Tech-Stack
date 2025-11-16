@@ -14449,4 +14449,9 @@ span.select2-selection.select2-selection--single:focus {
   padding: 5px 0;
 }
 
+.buttons a.vs-btn {
+  display: inline-block;
+  margin: 2px 1px; 
+}
+
 /*# sourceMappingURL=style.css.map */

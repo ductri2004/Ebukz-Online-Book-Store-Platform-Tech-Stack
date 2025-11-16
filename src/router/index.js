@@ -58,6 +58,12 @@ const routes = [
     component: () => import("@/views/auth/reset-password.vue"),
   },
   {
+    path: '/orders',
+    name: 'orders',
+    component: () => import('@/views/orders/order_page.vue'),
+    meta: { requiresAuth: true } // cần đăng nhập mới vào
+  },
+  {
     path: "/admin",
     name: "admin",
     meta: { requiresAdmin: true },
@@ -84,13 +90,13 @@ const routes = [
         component: () => import("@/views/admin/report/admin-report.vue"),
       },
       {
-        path: "warehouse",
-        name: "admin-warehouse",
-        component: () => import("@/views/admin/warehouse/admin-warehouse.vue"),
-      },
-    ],
-  },
-];
+        path: 'warehouse',
+        name: 'admin-warehouse',
+        component: () => import('@/views/admin/warehouse/admin-warehouse.vue'),
+      }
+    ]
+  }
+]
 const router = createRouter({
   history: createWebHistory(),
   routes,
@@ -112,5 +118,5 @@ router.beforeEach((to, from, next) => {
   } else {
     next();
   }
-});
-export default router;
+})
+export default router
