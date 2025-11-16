@@ -66,7 +66,7 @@
 
       <!-- Danh sách sản phẩm -->
       <div class="overflow-y-scroll max-h-[450px]">
-        <div v-for="product in item.chi_tiet_don_hang" :key="product.MASACH"
+        <router-link :to="`/home/book/${product.MASACH}`" v-for="product in item.chi_tiet_don_hang" :key="product.MASACH"
           class="flex items-center justify-between p-5 border-t border-gray-200">
           <div class="flex items-center gap-4">
             <img :src="product.sach.URLSACH" alt="Ảnh sản phẩm" class="w-20 h-20 rounded-lg object-cover border" />
@@ -80,7 +80,7 @@
               {{ $filters.money(product.SOLUONG * product.GIABAN) }}
             </p>
           </div>
-        </div>
+        </router-link>
       </div>
 
       <!-- Tổng tiền -->
