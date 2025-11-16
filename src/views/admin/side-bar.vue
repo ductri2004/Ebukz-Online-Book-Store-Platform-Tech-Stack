@@ -12,7 +12,7 @@
             </router-link>
             <router-link to="/admin/offline-order" class=" rounded px-4 py-2 flex gap-3 items-center cursor-pointer" :class="{'text-white bg-gray-700': selectedMenu === 'offline'}" @click="selectedMenu = 'offline'">
                 <i class="fa-solid fa-cart-plus"></i>
-                <span>Tạo đơn offline</span>
+                <span>Bán hàng</span>
             </router-link>
             <router-link to="/admin/book" class=" rounded px-4 py-2 flex gap-3 items-center cursor-pointer" :class="{'text-white bg-gray-700': selectedMenu === 'books'}" @click="selectedMenu = 'books'">
                 <i class="fa-solid fa-book"></i>

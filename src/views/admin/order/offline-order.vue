@@ -2,7 +2,7 @@
     <section class="offline-order-page space-y-6">
         <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
-                <h1 class="text-2xl font-semibold text-gray-800">Tạo đơn hàng offline</h1>
+                <h1 class="text-2xl font-semibold text-gray-800">Bán hàng</h1>
                 <p class="text-sm text-gray-500">Chọn sách, nhập thông tin khách hàng và xác nhận tạo đơn</p>
             </div>
             <el-button type="primary" size="large" :disabled="!canSubmit" :loading="submitLoading"
