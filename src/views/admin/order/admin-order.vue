@@ -3,17 +3,51 @@
 <template>
     <div>
         <h1>Quản lý đơn hàng</h1>
+
+        <div class="my-4 flex gap-4 items-center">
+            <el-select v-model="filterForm.trang_thai" placeholder="Lọc trạng thái" clearable @change="getList" style="width: 150px;">
+                <el-option label="Tất cả trạng thái" value="all"></el-option>
+                <el-option v-for="(label, value) in statusMapReverse" :key="value" :label="label" :value="value"></el-option>
+            </el-select>
+
+            <el-date-picker
+                v-model="dateRange"
+                type="daterange"
+                range-separator="Đến"
+                start-placeholder="Ngày bắt đầu"
+                end-placeholder="Ngày kết thúc"
+                value-format="YYYY-MM-DD"
+                @change="handleDateChange"
+                style="width: 300px;"
+            />
+            <el-button type="primary" @click="getList">Lọc</el-button>
+        </div>
+
         <div class="my-5">
             <el-table height="500" :data="orders" style="width: 100%" size="large" class="w-full"
                 @row-click="handleViewOrder">
                 <el-table-column prop="MAHD" label="Mã HĐ" width="100" />
                 <el-table-column prop="TENKH" label="Tên khách hàng" />
                 <el-table-column prop="TONGTIEN" label="Tổng tiền" width="150" />
-                <el-table-column prop="TRANGTHAI" label="Trạng thái" width="150" />
+                
+                <el-table-column label="Trạng thái" width="150">
+                    <template #default="{ row }">
+                        <el-select 
+                            :model-value="row.TRANGTHAI_EN" 
+                            placeholder="Chọn trạng thái" 
+                            size="small"
+                            @change="(newStatus) => handleStatusUpdate(row, newStatus)"
+                            @click.stop
+                            :teleported="true"  >
+                            <el-option v-for="(label, value) in statusMapReverse" :key="value" :label="label" :value="value"></el-option>
+                        </el-select>
+                    </template>
+                </el-table-column>
+                
                 <el-table-column prop="NGAYTAO" label="Ngày tạo" width="180" />
-                <el-table-column label="Thao tác" width="100" fixed="right">
+                <el-table-column label="Chi tiết" width="100" fixed="right">
                     <template #default>
-                        <el-button link type="primary" size="small">Xem chi tiết</el-button>
+                        <el-button link type="primary" size="small">Xem</el-button>
                     </template>
                 </el-table-column>
             </el-table>
@@ -47,13 +81,32 @@
 </template>
 
 <script setup>
-import { onMounted, ref } from 'vue';
-import { listOrders, getOrderDetail } from '@/api/order';
+import { onMounted, ref, reactive } from 'vue';
+// NOTE: Bổ sung updateOrderStatus
+import { listOrders, getOrderDetail, updateOrderStatus } from '@/api/order'; 
+import { ElMessage } from 'element-plus';
 
 // Dữ liệu bảng
 const orders = ref([]);
 const drawerVisible = ref(false);
 const currentOrder = ref({});
+
+// NOTE: BỔ SUNG DỮ LIỆU LỌC
+const filterForm = reactive({
+    trang_thai: 'all',
+    ngay_bat_dau: null,
+    ngay_ket_thuc: null,
+});
+const dateRange = ref(null);
+
+// NOTE: BỔ SUNG MAP TRẠNG THÁI (Tiếng Anh -> Tiếng Việt)
+const statusMapReverse = {
+    'pending': 'Chờ xử lý',
+    'processing': 'Đang xử lý',
+    'shipped': 'Đang giao hàng',
+    'completed': 'Đã hoàn thành',
+    'cancelled': 'Đã hủy',
+};
 
 // Phân trang
 const currentPage = ref(1);
@@ -62,16 +115,62 @@ const total = ref(0);
 
 // --------- Methods -----------
 const getList = () => {
-    // Gọi API lấy danh sách đơn hàng
-    listOrders({ per_page: perPage.value, page: currentPage.value }).then(res => {
-        // Giả định API trả về định dạng { data: [], total: ..., current_page: ... }
-        orders.value = res.data;
+    // NOTE: Thêm tham số lọc vào lời gọi API
+    let params = { 
+        per_page: perPage.value, 
+        page: currentPage.value,
+        trang_thai: filterForm.trang_thai,
+        ngay_bat_dau: filterForm.ngay_bat_dau,
+        ngay_ket_thuc: filterForm.ngay_ket_thuc,
+    };
+
+    listOrders(params).then(res => {
+        // NOTE: Thêm trường TRANGTHAI_EN vào dữ liệu để Select box giữ trạng thái gốc (tiếng Anh)
+        orders.value = res.data.map(order => ({
+            ...order,
+            TRANGTHAI_EN: Object.keys(statusMapReverse).find(key => statusMapReverse[key] === order.TRANGTHAI) || order.TRANGTHAI 
+        }));
         total.value = res.total;
         currentPage.value = res.current_page;
     }).catch(error => {
         console.error("Lỗi khi tải danh sách đơn hàng:", error);
     });
 }
+
+// NOTE: BỔ SUNG Xử lý LỌC NGÀY
+const handleDateChange = (val) => {
+    if (val) {
+        filterForm.ngay_bat_dau = val[0];
+        filterForm.ngay_ket_thuc = val[1];
+    } else {
+        filterForm.ngay_bat_dau = null;
+        filterForm.ngay_ket_thuc = null;
+    }
+    // Không cần gọi getList ở đây vì đã có nút Lọc, nhưng để tiện dụng, có thể gọi luôn:
+    // getList();
+};
+
+// NOTE: BỔ SUNG Xử lý SỬA TRẠNG THÁI
+const handleStatusUpdate = (row, newStatus) => {
+    // Chỉ cập nhật nếu trạng thái thay đổi
+    if (newStatus === row.TRANGTHAI_EN) return; 
+
+    // Sử dụng @click.stop trên <el-select> để ngăn chặn @row-click
+    
+    updateOrderStatus(row.MAHD, { trang_thai: newStatus })
+    .then(() => {
+        ElMessage.success(`Cập nhật trạng thái đơn hàng ${row.MAHD} thành công!`);
+        // Tải lại danh sách để cập nhật dữ liệu và hiển thị trạng thái mới
+        getList(); 
+    })
+    .catch(error => {
+        ElMessage.error('Lỗi khi cập nhật trạng thái.');
+        console.error("Lỗi cập nhật trạng thái:", error);
+        // Tải lại để khôi phục trạng thái cũ trên UI nếu cập nhật thất bại
+        getList();
+    });
+};
+
 
 // Xử lý khi click vào 1 dòng (xem chi tiết)
 const handleViewOrder = (row) => {
@@ -80,7 +179,6 @@ const handleViewOrder = (row) => {
     
     // Gọi API lấy chi tiết đơn hàng
     getOrderDetail(row.MAHD).then(res => {
-        // Giả định API trả về object chi tiết đơn hàng
         currentOrder.value = res;
     }).catch(error => {
         console.error("Lỗi khi tải chi tiết đơn hàng:", error);

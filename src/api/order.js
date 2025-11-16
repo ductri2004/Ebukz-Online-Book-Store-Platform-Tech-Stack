@@ -26,4 +26,27 @@ export async function createOfflineOrder(payload) {
   return request({ url: '/admin/orders/offline', method: 'post', data: payload })
 }
 
-export default { createOrder, createOfflineOrder,listOrders, getOrderDetail }
+export function getOrder(payload) {
+  return request({
+    url: '/order',
+    method: 'get',
+    params: payload
+  })
+}
+
+export function requestCancelOrder(id) {
+   return request({
+    url: `/order/${id}/cancel`,
+    method: 'get'
+  })
+}
+
+export function updateOrderStatus(id, statusPayload) {
+    return request({
+        url: `/orders/${id}/status`,
+        method: 'put',
+        data: statusPayload // { trang_thai: 'new_status' }
+    });
+}
+
+export default { createOrder, createOfflineOrder,listOrders, getOrderDetail, updateOrderStatus, getOrder, requestCancelOrder }

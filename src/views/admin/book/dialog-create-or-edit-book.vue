@@ -10,9 +10,8 @@
             </el-form-item>
             <el-form-item label="Trạng thái">
                 <el-select v-model="form.TRANGTHAI" placeholder="Chọn trạng thái">
-                    <el-option label="Còn hàng" value="1"></el-option>
-                    <el-option label="Đang mượn" value="2"></el-option>
-                    <el-option label="Hết hàng" value="0"></el-option>
+                    <el-option label="Còn hàng" value="in_stock"></el-option>
+                    <el-option label="Hết hàng" value="out_of_stock"></el-option>
                 </el-select>
             </el-form-item>
             <el-form-item label="Danh mục">
@@ -26,6 +25,9 @@
             <el-form-item label="Mô tả">
                 <el-input v-model="form.MOTA" type="textarea" :rows="3"></el-input>
             </el-form-item>
+            <el-form-item label="Ảnh sách">
+                <el-input v-model="form.URLSACH" type="textarea" :rows="3"></el-input>
+            </el-form-item>
         </el-form>
         <template #footer class="dialog-footer">
             <el-button @click="dialogVisible = false">Hủy</el-button>
@@ -36,7 +38,7 @@
 </template>
 
 <script setup>
-import { ref, defineExpose, defineEmits } from 'vue';
+import { ref, defineExpose, defineEmits, onMounted } from 'vue';
 import { insertOrUpdateBook, deleteBook } from '@/api/book';
 import { getCategory } from '@/api/category';
 import { ElMessage } from 'element-plus';
@@ -48,7 +50,8 @@ const formDefault = {
     GIATIEN: 0,
     TRANGTHAI: '',
     SOLUONG: 0,
-    MOTA: ''
+    MOTA: '',
+    URLSACH: ''
 };
 const formRef = ref(null);
 const form = ref({ ...formDefault });
@@ -77,14 +80,17 @@ const showDialog = (book) => {
     form.value = { ...formDefault }
     if (book) {
         form.value = { ...book };
-    }
-    getCategory().then(res => {
-        categorys.value = res.categories;
-    });
+    }    
 
     dialogVisible.value = true;
 };
 
+onMounted(() => {
+    getCategory().then((res) => {
+        categorys.value = res.data;
+        
+    });
+});
 const submitForm = () => {
     formRef.value.validate((valid) => {
         if (valid) {
@@ -108,14 +114,14 @@ const submitForm = () => {
 };
 
 const handleDeleteBook = () => {
-    deleteBook(form.value.MASACH).then(() => {
+    deleteBook({ids: form.value.MASACH}).then(() => {
         ElMessage({
             message: 'Xóa sách thành công',
             type: 'success',
         });
         emit('onSuccess');
+        dialogVisible.value = false;
     });
-    dialogVisible.value = false;
 };
 defineExpose({
     showDialog

@@ -11,7 +11,13 @@
                 </el-form-item>
                 <p class="text-sm mb-2 text-right underline text-blue-500 cursor-pointer"
                     @click="handleShowDialogForgotPassword">Quên mật khẩu?</p>
-                <el-button type="primary" class="w-full" @click="login" :loading="loading">Đăng nhập</el-button>
+                <div class="flex flex-col items-center justify-center gap-2">
+                    <el-button type="primary" class="w-full" @click="login" :loading="loading">Đăng nhập</el-button>
+                    <el-button type="danger" class="w-full !m-0" @click="loginWithGoogle" :loading="loading">
+                        <i class="fa-brands fa-google mr-2"></i><span> Đăng nhập với Google</span>
+                    </el-button>
+
+                </div>
             </el-form>
             <p class="my-3 text-sm">Chưa có tài khoản?
                 <router-link to="/register">
@@ -27,6 +33,9 @@
 import { ref } from 'vue';
 import store from '@/store'
 import DialogForgotPassword from './dialog-forgot-password.vue';
+import request from '@/api/request'
+import router from '@/router'
+
 
 const form = ref({
     email: '',
@@ -61,5 +70,55 @@ const login = () => {
 const handleShowDialogForgotPassword = () => {
     dialogForgotPassword.value.showDialog();
 };
+
+
+function googleLoginPopup() {
+    return new Promise((resolve, reject) => {
+
+        const client = google.accounts.oauth2.initTokenClient({
+            client_id: import.meta.env.VITE_GOOGLE_CLIENT_ID,
+            scope: "email profile openid",
+            callback: async (response) => {
+                if (!response.access_token) {
+                    return reject("Không lấy được access_token");
+                }
+
+                // Lấy thông tin user từ Google API
+                const userInfo = await fetch("https://www.googleapis.com/oauth2/v3/userinfo", {
+                    headers: {
+                        Authorization: `Bearer ${response.access_token}`
+                    }
+                }).then(res => res.json());
+
+                resolve(userInfo);
+                // userInfo có {email, name, picture, ...}
+            }
+        });
+
+        client.requestAccessToken(); // Mở popup Google
+    });
+}
+
+async function loginWithGoogle() {
+    const googleUser = await googleLoginPopup();
+
+    const res = await request({
+        url: "/auth/google/login",
+        method: "post",
+        data: {
+            email: googleUser.email,
+            name: googleUser.name,
+            avatar: googleUser.picture
+        }
+    });
+
+    // Lưu token vào localStorage
+    if (res.access_token) {
+        localStorage.setItem('user', JSON.stringify(res.user))
+        localStorage.setItem('token', res.access_token)
+    }
+    router.push({ name: 'home' });
+}
+
 
 </script>

@@ -670,10 +670,8 @@ ul.wp-block-rss a {
   border: none;
   height: 50px;
   color: #fff;
-  background-color: var(--theme-color);
 }
 .post-password-form .theme-input-group .submit-btn:hover {
-  background-color: var(--title-color);
   opacity: 0.8;
 }
 
@@ -1024,7 +1022,6 @@ input:focus {
   outline: 0;
   box-shadow: none;
   color: var(--body-color);
-  background-color: var(--theme-color);
 }
 select::placeholder,
 .form-control::placeholder,

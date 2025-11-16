@@ -7,10 +7,6 @@ const routes = [
     redirect: "/home",
   },
   {
-    path: "/wishlist",
-    redirect: "/home/wishlist",
-  },
-  {
     path: "/home",
     component: () => import("@/views/home/home-layout.vue"),
     children: [
@@ -114,7 +110,7 @@ const router = createRouter({
 router.beforeEach((to, from, next) => {
   const user = localStorage.getItem("user");
   const isAdmin = user ? JSON.parse(user).QUYEN == "admin" : false;
-  console.log(!to.meta.requiresAdmin);
+  console.log(to.meta.requiresAdmin);
 
   if (to.meta.requiresAdmin && !isAdmin) {
     ElMessage.error("Bạn không có quyền truy cập trang này!");

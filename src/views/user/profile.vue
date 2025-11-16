@@ -28,6 +28,9 @@
               <a href="#" @click.prevent="activeTab = 'password'" :class="{ active: activeTab === 'password' }">
                 <i class="fas fa-lock"></i> Đổi mật khẩu
               </a>
+              <a href="#" @click.prevent="activeTab = 'history'" :class="{ active: activeTab === 'history' }">
+                <i class="fas fa-history"></i> Lịch sử đơn hàng
+              </a>
               <a href="#" @click.prevent="handleLogout">
                 <i class="fas fa-sign-out-alt"></i> Đăng xuất
               </a>
@@ -152,6 +155,10 @@
               </form>
             </div>
           </div>
+
+          <div v-show="activeTab === 'history'" class="profile-content"> 
+            <OrderHistory></OrderHistory>
+          </div>
         </div>
       </div>
 
@@ -173,6 +180,7 @@ import { ref, onMounted, computed } from 'vue'
 import { useRouter } from 'vue-router'
 import { getUserById, updateUser } from '@/api/user'
 import { ElNotification } from 'element-plus'
+import OrderHistory from '@/views/order/order.vue'
 
 const router = useRouter()
 
