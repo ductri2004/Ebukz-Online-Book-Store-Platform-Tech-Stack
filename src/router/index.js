@@ -69,6 +69,10 @@ const routes = [
     meta: { requiresAdmin: true },
     component: () => import("@/views/admin/admin.vue"),
     children: [
+        {
+        path: "",
+        redirect: "/admin/order",
+        },
       {
         path: "book",
         name: "admin-book",
