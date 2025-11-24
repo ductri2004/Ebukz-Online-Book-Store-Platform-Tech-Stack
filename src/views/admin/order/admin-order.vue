@@ -63,6 +63,7 @@
                 <p><strong>Mã HĐ:</strong> {{ currentOrder.MAHD }}</p>
                 <p><strong>Tên khách hàng:</strong> {{ currentOrder.TENKH }}</p>
                 <p><strong>Tổng tiền:</strong> {{ currentOrder.TONGTIEN }}</p>
+                <p><strong>Giảm giá:</strong> {{ currentOrder.GIAMGIA || 0 }}</p>
                 <p><strong>Trạng thái:</strong> {{ currentOrder.TRANGTHAI }}</p>
                 <el-divider />
 
