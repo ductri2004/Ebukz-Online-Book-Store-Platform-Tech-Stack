@@ -8,7 +8,7 @@
             <el-button type="primary" size="large" :disabled="!canSubmit" :loading="submitLoading"
                 @click="handleSubmit">
                 <i class="fa-solid fa-circle-check mr-2"></i> Tạo đơn hàng
-            </el-button>
+        </el-button>
         </div>
 
         <el-row :gutter="20" class="items-start">

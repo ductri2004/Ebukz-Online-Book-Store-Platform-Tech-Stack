@@ -76,6 +76,12 @@
             <div v-else>
                 Đang tải dữ liệu...
             </div>
+            <template #footer>
+                <span class="dialog-footer">
+                    <el-button @click="drawerVisible = false">Đóng</el-button>
+                    <el-button @click="handleDownloadPdf(currentOrder.MAHD)">In</el-button>
+                </span>
+            </template>
         </el-drawer>
     </div>
 </template>
@@ -83,7 +89,7 @@
 <script setup>
 import { onMounted, ref, reactive } from 'vue';
 // NOTE: Bổ sung updateOrderStatus
-import { listOrders, getOrderDetail, updateOrderStatus } from '@/api/order'; 
+import { listOrders, getOrderDetail, updateOrderStatus, downloadPdf } from '@/api/order'; 
 import { ElMessage } from 'element-plus';
 
 // Dữ liệu bảng
@@ -198,6 +204,28 @@ const handleSizeChange = (newSize) => {
     currentPage.value = 1;
     getList();
 };
+
+const handleDownloadPdf = (id) => {
+    downloadPdf(id)
+    .then((res) => {
+        const file = new Blob([res], { type: 'application/pdf' });
+        const fileURL = URL.createObjectURL(file);
+
+        const iframe = document.createElement('iframe');
+        iframe.style.display = 'none';
+        iframe.src = fileURL;
+        document.body.appendChild(iframe);
+
+        iframe.onload = () => {
+            iframe.contentWindow.focus();
+            iframe.contentWindow.print(); // Mở Ctrl+P
+        };
+    })
+    .catch((error) => {
+        console.error("Lỗi khi tải PDF:", error);
+        ElMessage.error('Lỗi khi tải PDF.');
+    });
+}
 
 onMounted(() => {
     getList();

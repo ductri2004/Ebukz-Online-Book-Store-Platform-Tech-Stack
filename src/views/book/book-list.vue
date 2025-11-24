@@ -61,7 +61,7 @@
               <i class="fa-solid fa-star"></i>
             </div>
             <span class="product-author"
-              ><strong>By:</strong> {{ book.TACGIA || "Unknown" }}</span
+              ><strong>By:</strong> {{ book.TACGIA || "" }}</span
             >
             <h2 class="product-title">
               <a href="#" @click.prevent="viewDetail(book)">{{

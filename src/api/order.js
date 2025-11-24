@@ -34,6 +34,14 @@ export function getOrder(payload) {
   })
 }
 
+export function downloadPdf(id) {
+  return request({
+    url: '/order/pdf/' + id,
+    method: 'get',
+    responseType: 'blob'
+  })
+}
+
 export function requestCancelOrder(id) {
    return request({
     url: `/order/${id}/cancel`,
