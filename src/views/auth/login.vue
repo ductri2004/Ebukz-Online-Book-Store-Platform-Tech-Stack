@@ -7,7 +7,7 @@
                     <el-input v-model="form.email" placeholder="Nhập email"></el-input>
                 </el-form-item>
                 <el-form-item label="Mật khẩu" class="mb-10" prop="password">
-                    <el-input v-model="form.password" type="password" placeholder="Nhập mật khẩu"></el-input>
+                    <el-input v-model="form.password" type="password" :show-password="true" placeholder="Nhập mật khẩu"></el-input>
                 </el-form-item>
                 <p class="text-sm mb-2 text-right underline text-blue-500 cursor-pointer"
                     @click="handleShowDialogForgotPassword">Quên mật khẩu?</p>

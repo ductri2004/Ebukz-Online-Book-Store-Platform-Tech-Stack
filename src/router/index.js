@@ -109,7 +109,7 @@ const router = createRouter({
 });
 router.beforeEach((to, from, next) => {
   const user = localStorage.getItem("user");
-  const isAdmin = user ? JSON.parse(user).QUYEN == "admin" : false;
+  const isAdmin = user ? JSON.parse(user)?.QUYEN == "admin" : false;
   console.log(to.meta.requiresAdmin);
 
   if (to.meta.requiresAdmin && !isAdmin) {

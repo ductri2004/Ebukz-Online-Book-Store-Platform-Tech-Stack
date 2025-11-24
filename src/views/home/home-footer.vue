@@ -139,7 +139,6 @@
     <div class="copyright-wrap">
       <div class="container">
         <p class="copyright-text">Copyright <i class="fal fa-copyright"></i>
-          All Rights Reserved By <a href="https://themeforest.net/user/vecuro">Vecuro</a>
         </p>
       </div>
     </div>
