@@ -525,9 +525,6 @@
                       </p>
                       <p class="buttons">
                         <a href="#" class="vs-btn" @click.prevent="goToCart">View cart</a>
-                        <a href="cart.html" class="vs-btn">View cart</a>
-                        <a href="orders" class="vs-btn order-history">Lịch sử đơn hàng</a>
-                        <a href="checkout.html" class="vs-btn checkout">Checkout</a>
                       </p>
                     </div>
                   </div>

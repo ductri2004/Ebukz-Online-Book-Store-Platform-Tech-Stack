@@ -69,6 +69,10 @@ const routes = [
     meta: { requiresAdmin: true },
     component: () => import("@/views/admin/admin.vue"),
     children: [
+        {
+        path: "", // Khi đường dẫn là /admin
+        redirect: "/admin/order", // Chuyển hướng đến trang Quản lý đơn hàng bằng path tuyệt đối
+        },
       {
         path: "book",
         name: "admin-book",
