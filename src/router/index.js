@@ -70,8 +70,8 @@ const routes = [
     component: () => import("@/views/admin/admin.vue"),
     children: [
         {
-        path: "",
-        redirect: "/admin/order",
+        path: "", // Khi đường dẫn là /admin
+        redirect: "/admin/order", // Chuyển hướng đến trang Quản lý đơn hàng bằng path tuyệt đối
         },
       {
         path: "book",
