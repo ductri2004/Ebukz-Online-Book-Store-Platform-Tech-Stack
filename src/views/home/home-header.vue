@@ -71,7 +71,7 @@
               <li>
                 <a href="#">Page List 4</a>
                 <ul>
-                  <li><a href="wishlist.html">wishlist</a></li>
+                  <li><router-link to="/wishlist">wishlist</router-link></li>
                   <li><a href="checkout.html">checkout</a></li>
                   <li><a href="author.html">All Authors</a></li>
                   <li><a href="author-details.html">Author Details</a></li>
@@ -459,7 +459,7 @@
                             </li>
                             <li><a href="#">Page List 4</a>
                               <ul>
-                                <li><a href="wishlist.html">wishlist</a></li>
+                                <li><router-link to="/wishlist">wishlist</router-link></li>
                                 <li><a href="checkout.html">checkout</a></li>
                                 <li><a href="author.html">All Authors</a></li>
                                 <li><a href="author-details.html">Author Details</a></li>
@@ -566,7 +566,7 @@ const appliedDiscountDetail = ref(null);
 const searchQuery = ref("");
 let hideTimer = null;
 
-  function refreshPreview() {
+function refreshPreview() {
   try {
     const c = getCart() || [];
     // Show full list in the mini-cart; the list itself will scroll

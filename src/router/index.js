@@ -31,7 +31,7 @@ const routes = [
         component: () => import("@/views/book/book-details.vue"),
       },
       {
-        path: "wishlist",
+        path: "/wishlist",
         name: "wishlist",
         component: () => import("@/views/wishlist/wishlist.vue"),
       },
